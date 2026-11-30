@@ -1,6 +1,6 @@
 {
   "name": "@opensilk/clone-everything",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "exports": {
     ".": "./mod.ts",
@@ -8,6 +8,18 @@
     "./template": "./template.ts"
   },
   "publish": {
-    "include": ["mod.ts", "cli.ts", "template.ts", "README.md", "LICENSE", "skills/**/*.md", "examples/*.md", "docs/*.md"]
+    "include": [
+      "mod.ts",
+      "cli.ts",
+      "template.ts",
+      "README.md",
+      "LICENSE",
+      "SKILL.md",
+      "skills/**/*.md",
+      "contracts/*.json",
+      "templates/*.md",
+      "examples/**/*.md",
+      "docs/*.md"
+    ]
   }
 }

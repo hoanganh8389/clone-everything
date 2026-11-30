@@ -1,0 +1,17 @@
+{
+  "schema": "clone_everything_benchmark_apps@1",
+  "agents": ["claude-code", "codex"],
+  "runsPerArm": 5,
+  "apps": [
+    { "id": 1, "name": "Task management", "doc": null },
+    { "id": 2, "name": "Approvals", "doc": null },
+    { "id": 3, "name": "Contract management", "doc": "examples/contract-management.md" },
+    { "id": 4, "name": "Asset management", "doc": null },
+    { "id": 5, "name": "Equipment maintenance", "doc": "examples/asset-maintenance.md" },
+    { "id": 6, "name": "Purchasing", "doc": "examples/supply-chain/purchasing.md" },
+    { "id": 7, "name": "Inventory", "doc": "examples/supply-chain/inventory.md" },
+    { "id": 8, "name": "Accounting intake", "doc": "examples/supply-chain/accounting.md" },
+    { "id": 9, "name": "Vertical CRM", "doc": null },
+    { "id": 10, "name": "HRM and payroll", "doc": null }
+  ]
+}

@@ -1,83 +1,45 @@
 ---
 name: clone-everything
-description: Turn one business document (requirements, a process description, or notes on how an existing in-house tool works) into a working business application on OpenSilk, with a BusinessSpec and acceptance tests, aiming for about 10 minutes. Use when the user hands over a business document, spec, SOP or description of software they want rebuilt, or asks to "clone" an internal app such as contracts, assets, maintenance, approvals, tasks, purchasing or a vertical CRM.
+description: Turn one business document (requirements, an SOP, notes on how an existing app or repository works) into a working business application on OpenSilk in about 10 minutes, with a BusinessSpec of nine contracts and acceptance tests. Use when the user hands over a business document or spec, asks to clone / rebuild an internal app or an existing repository, or wants several apps (purchasing, inventory, accounting…) that connect through events.
 ---
 
 # Clone Everything: one business document, one app
 
-You build the **business logic only**. Database, authentication, permissions, master data, documents, workflow, API, screens and sync come from OpenSilk through the kit chosen in step 2. If you catch yourself writing one of those from scratch, stop and say so: it is a gap to report, not code to write.
+OpenSilk already has the database, auth, permissions, master data, documents, workflow, API, screens and sync. **You write the business rules and nothing else.** If you start writing one of those foundation pieces, stop: it is a gap to report in the build report, not code to write.
 
-The CLI below is written as `clone-everything`. Run it as `node <repo>/cli.ts` from a clone (Node ≥ 22.18) or `deno run -A jsr:@opensilk/clone-everything/cli`. Every command prints plain text, or JSON with `--json`.
+CLI, written below as `clone-everything`: `node <repo>/cli.ts …` from a clone (Node ≥ 22.18) or `deno run -A jsr:@opensilk/clone-everything/cli …`.
 
-## Time budget (design target, not a measured result)
+## The six steps (10 minutes)
 
-| Step | Target |
-| --- | --- |
-| 1. Read and check the document | 1 min |
-| 2. BusinessSpec + acceptance tests | 2 min |
-| 3. Init OpenSilk and generate the module | 1 min |
-| 4. Business logic and screens | 3 min |
-| 5. Tests, fix | 2 min |
-| 6. Start and check connections | 1 min |
+| Step | Minutes | Read |
+| --- | --- | --- |
+| 1. Read and check the business document | 1 | [understand](references/understand.md) |
+| 2. BusinessSpec (nine contracts) + acceptance tests | 2 | [business-spec](references/business-spec.md) |
+| 3. Init OpenSilk and generate the module | 1 | [build](references/build.md) |
+| 4. Business logic and screens | 3 | [build](references/build.md) |
+| 5. Tests, self-fix | 2 | [verify](references/verify.md) |
+| 6. Start and check connections | 1 | [verify](references/verify.md), [connect](references/connect.md) |
 
-Record the real minutes for each step and report them. Never claim the 10 minutes were met unless you measured it.
+Write the measured minutes in `.clone/build-report.json` as you go.
 
-## 1. Check the document (no writes)
-
-```bash
-clone-everything check <doc>
-```
-
-`NOT READY` → show the user the errors in plain words and ask the missing questions. Do not guess rules or expected results. Warnings (`CE-GWT`, `CE-COVERAGE`, `CE-MASTER`, `CE-SCOPE`) → mention them, continue only if the user agrees.
-
-If the user gave no document, run `clone-everything new business-doc.md` and help them fill it in, one section at a time.
-
-Rebuilding an existing tool: describe its **workflow and rules** in the document. Do not copy its code, screens, brand or data; only the user's own data, with their approval.
-
-## 2. BusinessSpec and acceptance tests
+## Short path
 
 ```bash
-clone-everything spec <doc> --out .clone
+clone-everything check <doc>                 # 1. READY? If not, ask the user, don't guess
+clone-everything spec <doc> --out .clone     # 2. business-spec.json, acceptance-tests.md, build-report.json
 ```
 
-Read `.clone/business-spec.json`: `route.kit` is the OpenSilk kit to use, `fit.level` is `high`, `conditional` or `needs-proof`.
+3. Show the user the plan (contracts, `route.kit`, what is reused, what you write). **Wait for approval.**
+4. Follow the kit in `route.kit` (its own skill: plan → fetch → read only listed files). Build one module: entities, rules (`BR-n` comments), transitions, roles mapped to the core permission model.
+5. Every `AT-n` becomes an automated test with that id. Done = all pass.
+6. Start the app, open each screen, `clone-everything connect` when there are several apps. Fill in the build report.
 
-- `needs-proof` (payroll, tax, costing): tell the user this is outside the 10-minute target and needs expert-checked test data. Build an MVP without those rules unless they insist.
-- `conditional`: propose the smallest MVP that passes the acceptance tests.
-
-Show the user: records, workflows, rules, acceptance tests, the kit, what you will reuse and what you will write. **Wait for approval.**
-
-## 3. Init OpenSilk
-
-Follow the kit named in `route.kit` (its own skill does the work): `plan` → approval → `fetch` → read only the files the plan lists. Kits:
-
-- `opensilk-agent-kit`: any business app on the core.
-- `opensilk-crm-kit`: customers, inbox, pipeline.
-- `opensilk-accounting-kit`: anything that reaches a ledger.
-- `opensilk-erp-kit`: orders, stock, purchasing.
-
-Master data in `masterData` (partner, employee, item, branch…) is **reused**, never a new table. Fields marked `(partner)` etc. are references to it.
-
-## 4. Business logic and screens
-
-- One module for the app. Records → tables owned by the module; workflows → the core document / state machine; rules → domain functions with no I/O, each tagged with its `BR-n` in a comment.
-- Screens: list, form and detail from the core UI kit. No custom design system.
-- Permissions: one role per entry in `roles`, mapped to the core permission model.
-
-## 5. Tests
-
-Turn every item in `.clone/acceptance-tests.md` into an automated test named after its `AT-n`. Done means **all pass**. Fix code, not tests; if a test contradicts a rule, ask the user.
-
-## 6. Start and report
-
-Run the kit's `verify`, start the app, open one screen per record. Report:
-
-- minutes per step (measured),
-- acceptance tests passed / failed,
-- what you reused from OpenSilk,
-- what you had to build that OpenSilk did not have (feed this back to the kit as an issue),
-- times the user had to step in.
+Other starting points: cloning an app you can only use or read about → [clone-app](references/clone-app.md); cloning an existing code repository → [clone-repo](references/clone-repo.md); several apps that exchange documents → [connect](references/connect.md).
 
 ## Never
 
-Invent packages, endpoints or OpenSilk capabilities; recreate master data, auth or permissions; mark the app done with a failing or skipped acceptance test; claim time or token savings without a measured, comparable run; copy another product's code, brand or proprietary data.
+- Redefine what OpenSilk Core has: no customer / supplier / item / employee / branch table, no own login, roles or event bus.
+- Invent packages, endpoints or OpenSilk capabilities. A capability marked `planned` in the kit does not exist yet.
+- Mark the app done with a failing or skipped acceptance test, or edit a test to make it pass.
+- Copy another product's code, brand, screens or data. Clone the workflow and rules the user describes.
+- Put real customer data, tax numbers or amounts into tests or commits.

@@ -1,8 +1,8 @@
 {
   "name": "clone-everything",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "One business document, one app: turn a business document into a working app on OpenSilk with Claude Code, Cursor, Codex or Gemini CLI.",
+  "description": "Build business software with 90% of the work already done: turn one business document into a working app on OpenSilk with Claude Code, Cursor, Codex or Gemini CLI.",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "check:examples": "node cli.ts check examples/contract-management.md && node cli.ts check examples/asset-maintenance.md"
+    "check:examples": "node cli.ts check examples/contract-management.md && node cli.ts check examples/asset-maintenance.md && node cli.ts connect examples/supply-chain/purchasing.md examples/supply-chain/inventory.md examples/supply-chain/accounting.md"
   },
   "engines": {
     "node": ">=22.18"

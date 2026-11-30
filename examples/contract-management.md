@@ -24,7 +24,9 @@ A small services company signs 30 to 50 customer contracts a month. Contracts li
 
 ## Workflow
 
-- Contract: draft -> submitted -> approved -> active -> expired
+- Contract: draft -> submitted
+- Contract: submitted -> approved [guard: BR-3] [action: notify the owner]
+- Contract: approved -> active -> expired
 - Contract: submitted -> rejected -> draft
 
 ## Business rules
@@ -46,12 +48,12 @@ A small services company signs 30 to 50 customer contracts a month. Contracts li
 
 ## Acceptance tests
 
-- AT-1: Given a submitted contract in 2026, when the number is generated, then it matches HD-2026-0001 and is unique.
-- AT-2: Given a draft with end date before start date, when Sales submits it, then the app rejects it with a clear message.
-- AT-3: Given a contract type with approval limit 100,000,000 and a contract of 150,000,000, when Sales submits it, then its status is submitted and only a Manager can approve it.
-- AT-4: Given a contract of 50,000,000 under the same type, when Sales submits it, then its status is approved.
-- AT-5: Given an active contract, when Sales tries to edit its value, then the app refuses and offers to create an amendment.
-- AT-6: Given an active contract ending on 2026-12-31, when the daily job runs on 2026-12-01, then one renewal reminder exists for it.
+- AT-1: Given a submitted contract in 2026, when the number is generated, then it matches HD-2026-0001 and is unique (BR-1).
+- AT-2: Given a draft with end date before start date, when Sales submits it, then the app rejects it with a clear message (BR-2).
+- AT-3: Given a contract type with approval limit 100,000,000 and a contract of 150,000,000, when Sales submits it, then its status is submitted and only a Manager can approve it (BR-3).
+- AT-4: Given a contract of 50,000,000 under the same type, when Sales submits it, then its status is approved (BR-3).
+- AT-5: Given an active contract, when Sales tries to edit its value, then the app refuses and offers to create an amendment (BR-4).
+- AT-6: Given an active contract ending on 2026-12-31, when the daily job runs on 2026-12-01, then one renewal reminder exists for it (BR-5).
 - AT-7: Given a Sales user, when they open the contract list, then they see only contracts they own.
 
 ## Out of scope

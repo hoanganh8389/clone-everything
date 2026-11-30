@@ -1,166 +1,544 @@
 {
-  "schema": "clone_everything_spec@1",
+  "schema": "clone_everything_spec@2",
   "app": "Contract Management",
   "purpose": "A small services company signs 30 to 50 customer contracts a month. Contracts live in shared folders and spreadsheets, renewals are missed and nobody knows which contracts are waiting for approval. This app keeps every contract in one place, routes it for approval and warns before it expires.",
-  "roles": [
-    "Sales: creates and edits draft contracts for their own customers",
-    "Manager: approves or rejects contracts above the approval limit",
-    "Admin: manages contract types and sees every contract"
-  ],
-  "masterData": [
-    "partner (customers)",
-    "employee (sales owner)",
-    "branch"
-  ],
-  "records": [
-    {
-      "name": "Contract",
-      "fields": [
-        "number",
-        "customer",
-        "owner",
-        "contract type",
-        "start date",
-        "end date",
-        "value",
-        "currency",
-        "status"
-      ],
-      "masterData": [
-        {
-          "field": "customer",
-          "ref": "partner"
-        },
-        {
-          "field": "owner",
-          "ref": "employee"
-        }
-      ]
-    },
-    {
-      "name": "Contract type",
-      "fields": [
-        "name",
-        "approval limit",
-        "default duration in months"
-      ],
-      "masterData": []
-    },
-    {
-      "name": "Renewal reminder",
-      "fields": [
-        "contract",
-        "remind on",
-        "sent at"
-      ],
-      "masterData": []
-    }
-  ],
-  "workflows": [
-    {
-      "record": "Contract",
-      "states": [
-        "draft",
-        "submitted",
-        "approved",
-        "active",
-        "expired"
-      ]
-    },
-    {
-      "record": "Contract",
-      "states": [
-        "submitted",
-        "rejected",
-        "draft"
-      ]
-    }
-  ],
-  "rules": [
-    {
-      "id": "BR-1",
-      "text": "Contract number is unique and generated as HD-YYYY-#### when the contract is submitted."
-    },
-    {
-      "id": "BR-2",
-      "text": "End date must be after start date."
-    },
-    {
-      "id": "BR-3",
-      "text": "A contract whose value is above the approval limit of its type needs a Manager to approve it; below the limit it is approved on submit."
-    },
-    {
-      "id": "BR-4",
-      "text": "An approved or active contract cannot be edited; a change is a new amendment contract linked to the original."
-    },
-    {
-      "id": "BR-5",
-      "text": "A renewal reminder is created 30 days before the end date of every active contract."
-    }
-  ],
   "reports": [
     "Contracts by status: count and total value per status, per branch",
     "Expiring soon: active contracts ending in the next 60 days, by owner"
-  ],
-  "integrations": [
-    "Email: send the renewal reminder to the owner"
-  ],
-  "acceptanceTests": [
-    {
-      "id": "AT-1",
-      "given": "a submitted contract in 2026",
-      "when": "the number is generated",
-      "then": "it matches HD-2026-0001 and is unique",
-      "raw": "Given a submitted contract in 2026, when the number is generated, then it matches HD-2026-0001 and is unique."
-    },
-    {
-      "id": "AT-2",
-      "given": "a draft with end date before start date",
-      "when": "Sales submits it",
-      "then": "the app rejects it with a clear message",
-      "raw": "Given a draft with end date before start date, when Sales submits it, then the app rejects it with a clear message."
-    },
-    {
-      "id": "AT-3",
-      "given": "a contract type with approval limit 100,000,000 and a contract of 150,000,000",
-      "when": "Sales submits it",
-      "then": "its status is submitted and only a Manager can approve it",
-      "raw": "Given a contract type with approval limit 100,000,000 and a contract of 150,000,000, when Sales submits it, then its status is submitted and only a Manager can approve it."
-    },
-    {
-      "id": "AT-4",
-      "given": "a contract of 50,000,000 under the same type",
-      "when": "Sales submits it",
-      "then": "its status is approved",
-      "raw": "Given a contract of 50,000,000 under the same type, when Sales submits it, then its status is approved."
-    },
-    {
-      "id": "AT-5",
-      "given": "an active contract",
-      "when": "Sales tries to edit its value",
-      "then": "the app refuses and offers to create an amendment",
-      "raw": "Given an active contract, when Sales tries to edit its value, then the app refuses and offers to create an amendment."
-    },
-    {
-      "id": "AT-6",
-      "given": "an active contract ending on 2026-12-31",
-      "when": "the daily job runs on 2026-12-01",
-      "then": "one renewal reminder exists for it",
-      "raw": "Given an active contract ending on 2026-12-31, when the daily job runs on 2026-12-01, then one renewal reminder exists for it."
-    },
-    {
-      "id": "AT-7",
-      "given": "a Sales user",
-      "when": "they open the contract list",
-      "then": "they see only contracts they own",
-      "raw": "Given a Sales user, when they open the contract list, then they see only contracts they own."
-    }
   ],
   "outOfScope": [
     "Electronic signature",
     "Invoicing and payments (send those to an accounting app later)",
     "Contract templates with clause libraries"
   ],
+  "contracts": {
+    "entity": {
+      "opensilk": "module",
+      "items": [
+        {
+          "name": "Contract",
+          "fields": [
+            {
+              "name": "number"
+            },
+            {
+              "name": "customer",
+              "ref": "partner"
+            },
+            {
+              "name": "owner",
+              "ref": "employee"
+            },
+            {
+              "name": "contract type"
+            },
+            {
+              "name": "start date"
+            },
+            {
+              "name": "end date"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "currency"
+            },
+            {
+              "name": "status"
+            }
+          ],
+          "relations": [
+            "contract type"
+          ],
+          "source": {
+            "section": "Records",
+            "line": 21
+          }
+        },
+        {
+          "name": "Contract type",
+          "fields": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "approval limit"
+            },
+            {
+              "name": "default duration in months"
+            }
+          ],
+          "relations": [],
+          "source": {
+            "section": "Records",
+            "line": 22
+          }
+        },
+        {
+          "name": "Renewal reminder",
+          "fields": [
+            {
+              "name": "contract"
+            },
+            {
+              "name": "remind on"
+            },
+            {
+              "name": "sent at"
+            }
+          ],
+          "relations": [
+            "contract"
+          ],
+          "source": {
+            "section": "Records",
+            "line": 23
+          }
+        }
+      ]
+    },
+    "masterData": {
+      "opensilk": "master-data",
+      "items": [
+        {
+          "name": "partner",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Contract.customer"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 15
+          }
+        },
+        {
+          "name": "employee",
+          "authority": "opensilk-core",
+          "usedBy": [
+            "Contract.owner"
+          ],
+          "source": {
+            "section": "Master data",
+            "line": 16
+          }
+        },
+        {
+          "name": "branch",
+          "authority": "opensilk-core",
+          "usedBy": [],
+          "source": {
+            "section": "Master data",
+            "line": 17
+          }
+        }
+      ]
+    },
+    "document": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Contract",
+          "states": [
+            "draft",
+            "submitted",
+            "approved",
+            "active",
+            "expired",
+            "rejected"
+          ],
+          "initial": "draft",
+          "final": [
+            "expired"
+          ]
+        }
+      ]
+    },
+    "workflow": {
+      "opensilk": "documents",
+      "items": [
+        {
+          "entity": "Contract",
+          "from": "draft",
+          "to": "submitted",
+          "source": {
+            "section": "Workflow",
+            "line": 27
+          }
+        },
+        {
+          "entity": "Contract",
+          "from": "submitted",
+          "to": "approved",
+          "guard": "BR-3",
+          "action": "notify the owner",
+          "source": {
+            "section": "Workflow",
+            "line": 28
+          }
+        },
+        {
+          "entity": "Contract",
+          "from": "approved",
+          "to": "active",
+          "source": {
+            "section": "Workflow",
+            "line": 29
+          }
+        },
+        {
+          "entity": "Contract",
+          "from": "active",
+          "to": "expired",
+          "source": {
+            "section": "Workflow",
+            "line": 29
+          }
+        },
+        {
+          "entity": "Contract",
+          "from": "submitted",
+          "to": "rejected",
+          "source": {
+            "section": "Workflow",
+            "line": 30
+          }
+        },
+        {
+          "entity": "Contract",
+          "from": "rejected",
+          "to": "draft",
+          "source": {
+            "section": "Workflow",
+            "line": 30
+          }
+        }
+      ]
+    },
+    "permission": {
+      "opensilk": "authz",
+      "items": [
+        {
+          "name": "Sales",
+          "can": "creates and edits draft contracts for their own customers",
+          "scope": "own",
+          "source": {
+            "section": "Users and roles",
+            "line": 9
+          }
+        },
+        {
+          "name": "Manager",
+          "can": "approves or rejects contracts above the approval limit",
+          "scope": "all",
+          "source": {
+            "section": "Users and roles",
+            "line": 10
+          }
+        },
+        {
+          "name": "Admin",
+          "can": "manages contract types and sees every contract",
+          "scope": "all",
+          "source": {
+            "section": "Users and roles",
+            "line": 11
+          }
+        }
+      ]
+    },
+    "rule": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "BR-1",
+          "text": "Contract number is unique and generated as HD-YYYY-#### when the contract is submitted.",
+          "source": {
+            "section": "Business rules",
+            "line": 34
+          }
+        },
+        {
+          "id": "BR-2",
+          "text": "End date must be after start date.",
+          "source": {
+            "section": "Business rules",
+            "line": 35
+          }
+        },
+        {
+          "id": "BR-3",
+          "text": "A contract whose value is above the approval limit of its type needs a Manager to approve it; below the limit it is approved on submit.",
+          "source": {
+            "section": "Business rules",
+            "line": 36
+          }
+        },
+        {
+          "id": "BR-4",
+          "text": "An approved or active contract cannot be edited; a change is a new amendment contract linked to the original.",
+          "source": {
+            "section": "Business rules",
+            "line": 37
+          }
+        },
+        {
+          "id": "BR-5",
+          "text": "A renewal reminder is created 30 days before the end date of every active contract.",
+          "source": {
+            "section": "Business rules",
+            "line": 38
+          }
+        }
+      ]
+    },
+    "integration": {
+      "opensilk": "sync",
+      "items": [
+        {
+          "kind": "other",
+          "name": "Email",
+          "text": "send the renewal reminder to the owner",
+          "delivery": "connector",
+          "source": {
+            "section": "Integrations",
+            "line": 47
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "AT-1",
+          "given": "a submitted contract in 2026",
+          "when": "the number is generated",
+          "then": "it matches HD-2026-0001 and is unique",
+          "raw": "Given a submitted contract in 2026, when the number is generated, then it matches HD-2026-0001 and is unique (BR-1).",
+          "rules": [
+            "BR-1"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 51
+          }
+        },
+        {
+          "id": "AT-2",
+          "given": "a draft with end date before start date",
+          "when": "Sales submits it",
+          "then": "the app rejects it with a clear message",
+          "raw": "Given a draft with end date before start date, when Sales submits it, then the app rejects it with a clear message (BR-2).",
+          "rules": [
+            "BR-2"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 52
+          }
+        },
+        {
+          "id": "AT-3",
+          "given": "a contract type with approval limit 100,000,000 and a contract of 150,000,000",
+          "when": "Sales submits it",
+          "then": "its status is submitted and only a Manager can approve it",
+          "raw": "Given a contract type with approval limit 100,000,000 and a contract of 150,000,000, when Sales submits it, then its status is submitted and only a Manager can approve it (BR-3).",
+          "rules": [
+            "BR-3"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 53
+          }
+        },
+        {
+          "id": "AT-4",
+          "given": "a contract of 50,000,000 under the same type",
+          "when": "Sales submits it",
+          "then": "its status is approved",
+          "raw": "Given a contract of 50,000,000 under the same type, when Sales submits it, then its status is approved (BR-3).",
+          "rules": [
+            "BR-3"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 54
+          }
+        },
+        {
+          "id": "AT-5",
+          "given": "an active contract",
+          "when": "Sales tries to edit its value",
+          "then": "the app refuses and offers to create an amendment",
+          "raw": "Given an active contract, when Sales tries to edit its value, then the app refuses and offers to create an amendment (BR-4).",
+          "rules": [
+            "BR-4"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 55
+          }
+        },
+        {
+          "id": "AT-6",
+          "given": "an active contract ending on 2026-12-31",
+          "when": "the daily job runs on 2026-12-01",
+          "then": "one renewal reminder exists for it",
+          "raw": "Given an active contract ending on 2026-12-31, when the daily job runs on 2026-12-01, then one renewal reminder exists for it (BR-5).",
+          "rules": [
+            "BR-5"
+          ],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 56
+          }
+        },
+        {
+          "id": "AT-7",
+          "given": "a Sales user",
+          "when": "they open the contract list",
+          "then": "they see only contracts they own",
+          "raw": "Given a Sales user, when they open the contract list, then they see only contracts they own.",
+          "rules": [],
+          "source": {
+            "section": "Acceptance tests",
+            "line": 57
+          }
+        }
+      ]
+    },
+    "traceability": {
+      "opensilk": "app",
+      "items": [
+        {
+          "id": "entity:Contract",
+          "section": "Records",
+          "line": 21
+        },
+        {
+          "id": "entity:Contract type",
+          "section": "Records",
+          "line": 22
+        },
+        {
+          "id": "entity:Renewal reminder",
+          "section": "Records",
+          "line": 23
+        },
+        {
+          "id": "transition:Contract:draft->submitted",
+          "section": "Workflow",
+          "line": 27
+        },
+        {
+          "id": "transition:Contract:submitted->approved",
+          "section": "Workflow",
+          "line": 28
+        },
+        {
+          "id": "transition:Contract:approved->active",
+          "section": "Workflow",
+          "line": 29
+        },
+        {
+          "id": "transition:Contract:active->expired",
+          "section": "Workflow",
+          "line": 29
+        },
+        {
+          "id": "transition:Contract:submitted->rejected",
+          "section": "Workflow",
+          "line": 30
+        },
+        {
+          "id": "transition:Contract:rejected->draft",
+          "section": "Workflow",
+          "line": 30
+        },
+        {
+          "id": "role:Sales",
+          "section": "Users and roles",
+          "line": 9
+        },
+        {
+          "id": "role:Manager",
+          "section": "Users and roles",
+          "line": 10
+        },
+        {
+          "id": "role:Admin",
+          "section": "Users and roles",
+          "line": 11
+        },
+        {
+          "id": "BR-1",
+          "section": "Business rules",
+          "line": 34
+        },
+        {
+          "id": "BR-2",
+          "section": "Business rules",
+          "line": 35
+        },
+        {
+          "id": "BR-3",
+          "section": "Business rules",
+          "line": 36
+        },
+        {
+          "id": "BR-4",
+          "section": "Business rules",
+          "line": 37
+        },
+        {
+          "id": "BR-5",
+          "section": "Business rules",
+          "line": 38
+        },
+        {
+          "id": "other:Email",
+          "section": "Integrations",
+          "line": 47
+        },
+        {
+          "id": "AT-1",
+          "section": "Acceptance tests",
+          "line": 51
+        },
+        {
+          "id": "AT-2",
+          "section": "Acceptance tests",
+          "line": 52
+        },
+        {
+          "id": "AT-3",
+          "section": "Acceptance tests",
+          "line": 53
+        },
+        {
+          "id": "AT-4",
+          "section": "Acceptance tests",
+          "line": 54
+        },
+        {
+          "id": "AT-5",
+          "section": "Acceptance tests",
+          "line": 55
+        },
+        {
+          "id": "AT-6",
+          "section": "Acceptance tests",
+          "line": 56
+        },
+        {
+          "id": "AT-7",
+          "section": "Acceptance tests",
+          "line": 57
+        }
+      ]
+    }
+  },
   "route": {
     "kit": "opensilk-agent-kit",
     "repo": "https://github.com/hoanganh8389/opensilk-agent-kit",

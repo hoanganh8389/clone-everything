@@ -7,23 +7,22 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% of the common foundation ready.
-> - Reduce AI token consumption by up to 90%.
+> - Build business software with 90% of the work already done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
-> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### One business document. One app. Ten minutes.
 
-Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. Get a working business application with tests, built on a shared foundation instead of from a blank folder.
+**Build business software with 90% of the work already done. Just add your business document.**
 
-> **10 minutes is a design target, not a measured result.** It assumes a prepared environment, a clear document, and an app inside the supported scope (see [What you can clone](#what-you-can-clone)). We are measuring it in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks); see [BENCHMARKS.md](BENCHMARKS.md).
+Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. In 10 minutes you have a working business application with tests, built on OpenSilk instead of from a blank folder.
 
 ## Why this works
 
-Vibe coding business applications usually goes like this. The AI rebuilds everything: database, login, permissions, customer lists, approval flows, API, screens. That is where most of the time and tokens go, and where most of the bugs come from.
+Vibe coding business applications usually goes like this. The AI rebuilds everything: database, login, permissions, customer lists, approval flows, API, screens. That is where most of the time goes, and where most of the bugs come from.
 
 Clone Everything splits the job in two:
 
@@ -31,7 +30,7 @@ Clone Everything splits the job in two:
 | --- | --- | --- |
 | Database, auth, permissions | AI writes it | reused from OpenSilk Core |
 | Customers, employees, items, branches | AI writes it | reused master data |
-| Approval flow, documents, API, screens | AI writes it | reused |
+| Approval flow, documents, API, screens, sync | AI writes it | reused |
 | **Your business rules** | AI writes it | **AI writes it: the only new code** |
 | "Is it done?" | you click around | acceptance tests from your document pass |
 
@@ -46,47 +45,45 @@ Clone Everything splits the job in two:
 
 Clone Everything is the **generation layer**. OpenSilk is the **foundation layer** that keeps every generated app consistent, trustworthy and connected.
 
-## Quick start
+## Demo: from a business document to a running app
 
-Requires Node ≥ 22.18 (or Deno 2) and git.
+You don't need to know how to code. You need to know how your business works.
 
-**1. Get the tool and the skill**
+**1. Install (once, 1 minute).** You need [Node.js 22.18+](https://nodejs.org), git and a coding agent (Claude Code, Codex, Cursor or Gemini CLI).
 
 ```bash
 git clone https://github.com/hoanganh8389/clone-everything.git
-cd clone-everything
-node cli.ts install-skill --project ../my-app     # your agent in my-app now has the skill
+mkdir my-app
+node clone-everything/cli.ts install-skill --project my-app
+node clone-everything/cli.ts new my-app/business-doc.md
 ```
 
-Using the skills CLI instead: `npx skills add hoanganh8389/clone-everything`.
-Using Deno: `deno run -A jsr:@opensilk/clone-everything/cli help`.
+**2. Write your business document (as long as you need).** Open `my-app/business-doc.md` and replace each `<…>` in plain words. Say who uses the app, what you keep (records), the steps a record goes through, the rules, and for each rule one example with real numbers:
 
-**2. Write your business document**
-
-```bash
-node cli.ts new ../my-app/business-doc.md
+```markdown
+- BR-3: A contract above the approval limit needs a Manager.
+- AT-3: Given a limit of 100,000,000 and a contract of 150,000,000,
+  when Sales submits it, then only a Manager can approve it (BR-3).
 ```
 
-Fill in the template. A finished example: [examples/contract-management.md](examples/contract-management.md).
+A complete one-page example: [examples/contract-management.md](examples/contract-management.md).
 
-**3. Check it**
+**3. Check it (seconds).**
 
 ```bash
-node cli.ts check ../my-app/business-doc.md
+node clone-everything/cli.ts check my-app/business-doc.md
 ```
 
 ```text
 Contract Management: READY
   route  opensilk-agent-kit (general business app on the OpenSilk core)
   fit    high: records, workflow and rules fit the shared foundation
-  size   3 records, 5 rules, 7 acceptance tests
+  size   3 records, 6 transitions, 5 rules, 1 integrations, 7 acceptance tests
 ```
 
-`NOT READY` tells you exactly what is missing. Fix the document, not the code: a vague document is the main reason a 10-minute build turns into an hour.
+`NOT READY` lists what is missing, with line numbers. Fix the document, not the code.
 
-**4. Ask your agent**
-
-Open `my-app` in your coding agent and paste:
+**4. Let the agent build it (10 minutes).** Open `my-app` in your coding agent and paste:
 
 ```text
 Build the app in business-doc.md with the clone-everything skill.
@@ -94,56 +91,106 @@ Plan first and wait for my approval. Reuse OpenSilk for everything except
 the business rules. Done = every acceptance test passes.
 ```
 
-`node cli.ts prompt ../my-app/business-doc.md` prints a longer prompt tailored to your document.
+The agent turns your document into a BusinessSpec, shows you the plan, waits for your OK, builds only the business rules on OpenSilk, turns every `AT-n` into a real test and runs them until all pass.
 
-The agent then checks the document, writes `.clone/business-spec.json` and `.clone/acceptance-tests.md`, picks the right OpenSilk kit, shows you a plan, builds only the business logic, turns every acceptance test into a real test, and reports the minutes it took per step.
+**5. Open it.** The agent starts the app, writes a `docker-compose.yml` (PostgreSQL + the app) and tells you the address to open. Next time, with [Docker](https://www.docker.com/) installed:
+
+```bash
+cd my-app && docker compose up -d     # then open the address the agent gave you
+```
+
+**6. Deploy.** Copy the same folder to any server with Docker (a VPS, your office server) and run the same `docker compose up -d`. Your code, your database, your server.
+
+**7. Change the business, not the code.** New rule? Add a `BR-n` and its `AT-n` to the document, ask the agent to "apply the changes in business-doc.md". The document stays the source of truth.
+
+## Demo: three apps, connected by design
+
+Three documents, three independent apps, one OpenSilk foundation. Documents: [examples/supply-chain/](examples/supply-chain/).
+
+```text
+   purchasing.md        inventory.md         accounting.md
+        │                    │                     │
+        ▼                    ▼                     ▼
+ ┌──────────────┐    ┌──────────────┐     ┌──────────────┐
+ │  Purchasing  │    │  Inventory   │     │  Accounting  │   independent apps
+ └──────┬───────┘    └──────┬───────┘     └──────┬───────┘
+        └──── REST API · transactional outbox / inbox ────┘
+                          OpenSilk Core
+```
+
+1. Purchasing creates a purchase order and publishes `purchase.order.sent`.
+2. Inventory receives it, records the goods receipt and publishes `inventory.receipt.posted`.
+3. Accounting receives the receipt and the supplier invoice, matches them and posts them to the ledger.
+4. All three apps share the same item, supplier and branch identities, so you can trace the ledger entry back to the receipt and the order.
+5. The tests send the same event twice and cut the connection, and the books still come out right: one receipt, one ledger entry.
+
+```bash
+node cli.ts connect examples/supply-chain/*.md
+```
+
+```text
+Accounting intake + Inventory + Purchasing: CONNECTED
+  Purchasing         --purchase.order.sent--> Inventory
+  Inventory          --inventory.receipt.posted--> Accounting intake
+  Purchasing         --purchase.invoice.recorded--> Accounting intake
+  Accounting intake  --ledger.entry.posted--> Purchasing
+  shared partner     Accounting intake, Inventory, Purchasing
+  shared item        Accounting intake, Inventory, Purchasing
+```
+
+## The BusinessSpec: nine contracts
+
+`clone-everything spec` reads the document into a BusinessSpec ([schema](contracts/business-spec.schema.json)). Each contract **points to the OpenSilk capability that already implements it**. The app never redefines a standard the Core already has.
+
+| BusinessSpec contract | Responsibility | Implemented by OpenSilk |
+| --- | --- | --- |
+| Entity Contract | objects, field types, relations | `module` |
+| Master Data Contract | identity, authority, reference | `master-data` (partner, item, employee, branch, warehouse…) |
+| Document Contract | business documents and their lifecycle | `documents` |
+| Workflow Contract | transition, guard, action | `documents` lifecycle |
+| Permission Contract | roles, rights, data scope | `authz` |
+| Business Rule Contract | business rules and invariants | **the app: the only code the AI writes** |
+| Integration Contract | events, API, inbox / outbox | `sync`, `actions-api` |
+| Acceptance Contract | acceptance criteria ([schema](contracts/acceptance.schema.json)) | the app's tests |
+| Traceability Contract | every item traced back to a line of the document | `BR-n` / `AT-n` ids in code and tests |
+
+Plus the build report the agent fills in at the end: minutes per step, tests passed, what was reused, what OpenSilk was missing ([schema](contracts/build-report.schema.json)).
 
 ## The business document
 
-One Markdown page with these sections. Bold ones are required.
+One Markdown page. Bold sections are required. English or Vietnamese headings both work (`## Mục đích`, `## Quy tắc nghiệp vụ`, `## Nghiệm thu`…). Full reference: [docs/business-document.md](docs/business-document.md).
 
 | Section | Write | Example |
 | --- | --- | --- |
 | `# App: <name>` | **the title** | `# App: Contract Management` |
 | `## Purpose` | **who uses it, what problem it removes** | 2–3 sentences |
-| `## Users and roles` | **one line per role** | `- Manager: approves contracts above the limit` |
-| `## Master data` | shared lists you reuse | `- partner (customers)` |
-| `## Records` | **one line per thing you keep, fields after the colon** | `- Contract: number, customer (partner), value` |
-| `## Workflow` | states in order | `- Contract: draft -> submitted -> approved` |
+| `## Users and roles` | **one line per role; "their own" / "their branch" sets data scope** | `- Sales: edits their own contracts` |
+| `## Master data` | shared lists you reference | `- partner (customers)` |
+| `## Records` | **one line per thing you keep** | `- Contract: number, customer (partner), value` |
+| `## Workflow` | states in order, optional guard and action | `- Contract: submitted -> approved [guard: BR-3]` |
 | `## Business rules` | **numbered rules** | `- BR-3: above the limit needs a Manager` |
 | `## Reports` | what to see, grouped by what | `- Expiring soon, by owner` |
-| `## Integrations` | other systems | `- Email: renewal reminder` |
-| `## Acceptance tests` | **Given / When / Then, at least one per rule** | `- AT-4: Given …, when …, then …` |
+| `## Integrations` | events and other systems | `- publishes contract.approved: when approved` |
+| `## Acceptance tests` | **Given / When / Then, one per rule** | `- AT-4: Given …, when …, then … (BR-3).` |
 | `## Out of scope` | what not to build yet | `- Electronic signature` |
 
-Tips:
+## The six steps
 
-- **Acceptance tests are the contract.** The agent stops when they pass. Write the numbers you expect, not "it works".
-- Mark references to shared lists: `customer (partner)`, `owner (employee)`. The agent reuses them instead of creating a second customer table.
-- Rebuilding an old in-house tool? Describe its workflow and rules, not its screens. Don't copy another product's code, brand or data.
-- Section names in Vietnamese work too (`## Mục đích`, `## Quy tắc nghiệp vụ`, `## Nghiệm thu`…).
-
-## The six steps and the time budget
-
-Design budget, not a benchmark:
-
-| Step | Target |
+| Step | Minutes |
 | --- | --- |
-| 1. Read and check the business document | 1 min |
-| 2. Generate BusinessSpec and acceptance tests | 2 min |
-| 3. Init OpenSilk and generate the module | 1 min |
-| 4. Write business logic and screens | 3 min |
-| 5. Test and self-fix | 2 min |
-| 6. Start and check connections | 1 min |
-| **Total target** | **10 min** |
+| 1. Read and check the business document | 1 |
+| 2. Generate BusinessSpec and acceptance tests | 2 |
+| 3. Init OpenSilk and generate the module | 1 |
+| 4. Write business logic and screens | 3 |
+| 5. Test and self-fix | 2 |
+| 6. Start and check connections | 1 |
+| **Total** | **10** |
 
-Conditions: the environment is ready, the document is complete (`check` says READY), the domain is in scope, and no complex sign-off is needed along the way.
+Works best when the environment is ready, `check` says READY and the app is in the list below.
 
 ## What you can clone
 
-`check` estimates the fit for every document (`fit: high | conditional | needs-proof`).
-
-| Software | Fit with the 10-minute target |
+| Software | Fit with 10 minutes |
 | --- | --- |
 | Asset management | High |
 | Contract management | High |
@@ -155,21 +202,37 @@ Conditions: the environment is ready, the document is complete (`check` says REA
 | Inventory | Conditional |
 | Manufacturing | Conditional |
 | HRM, payroll | Needs proof first |
-| Tax, inventory costing | Needs proof first |
 
-"Needs proof" means the rules change by law or must reconcile with a ledger; the agent builds an MVP without them and tells you so.
+`check` estimates this for every document (`fit: high | conditional | needs-proof`). You can also clone an app you use today ([clone-app](skills/clone-everything/references/clone-app.md)) or an existing code repository ([clone-repo](skills/clone-everything/references/clone-repo.md)): the agent writes the business document from it first. Clone the workflow and the rules, never another product's code, brand or data.
 
 ## CLI
 
 | Command | Does |
 | --- | --- |
 | `new <file>` | write the business document template |
-| `check <doc> [--json]` | READY / NOT READY, findings, kit route, fit, size |
-| `spec <doc> [--out .clone]` | write `business-spec.json` and `acceptance-tests.md` |
+| `check <doc> [--json]` | READY / NOT READY with line numbers, kit route, fit, size |
+| `spec <doc> [--out .clone]` | write `business-spec.json`, `acceptance-tests.md`, `build-report.json` |
+| `connect <doc> <doc> …` | check that several apps fit together: events, shared master data |
 | `prompt <doc>` | print the prompt for your coding agent |
 | `install-skill --project <dir>` | copy the skill to `<dir>/.claude/skills` and `<dir>/.agents/skills` |
 
-Library (JSR): `import { checkDoc, toSpec } from "jsr:@opensilk/clone-everything"`. Pure functions, no I/O, run in Node, Deno, Bun and browsers.
+Other ways to get the skill: `npx skills add hoanganh8389/clone-everything`, or with Deno `deno run -A jsr:@opensilk/clone-everything/cli help`. Library: `import { checkDoc, toSpec, connect } from "jsr:@opensilk/clone-everything"` (pure functions, run in Node, Deno, Bun and browsers).
+
+## Repository layout
+
+```text
+clone-everything/
+├── SKILL.md                      the skill, for tools that read the repo root
+├── skills/clone-everything/
+│   ├── SKILL.md
+│   └── references/               understand · business-spec · clone-app · clone-repo · build · verify · connect
+├── contracts/                    business-spec · acceptance · build-report JSON Schemas
+├── templates/business-doc.md     the template `new` writes
+├── examples/                     contract management, equipment maintenance, supply chain (3 apps)
+├── benchmarks/                   the 10-app benchmark
+├── mod.ts                        library (JSR)
+└── cli.ts                        CLI
+```
 
 ## How it plugs into OpenSilk
 
@@ -179,14 +242,10 @@ Clone Everything does not ship its own framework. It reads your document and han
 | --- | --- |
 | anything else | [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) |
 | leads, contacts, inbox, campaigns | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) |
-| invoices, payments, ledger, tax | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
-| stock, warehouses, orders, production | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
+| invoices, payments, ledger | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
+| purchasing, stock, warehouses, production | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
 
-Every time the agent has to build a foundation piece itself, it reports it. That report is how OpenSilk Core improves: Clone Everything builds an app → finds a gap in OpenSilk → the core gets better → the next app is faster.
-
-## Status
-
-Early (v0.1). Shipped: the document format, `new / check / spec / prompt / install-skill`, the Agent Skill, two example documents. Planned: the 10-app benchmark ([BENCHMARKS.md](BENCHMARKS.md)), a `report` command that records minutes and tokens per step.
+Every time the agent has to build a foundation piece itself, it writes it in the build report. That is how OpenSilk Core improves: Clone Everything builds an app, finds a gap in OpenSilk, the Core gets better, and the next app is faster. See [benchmarks/](benchmarks/README.md).
 
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem

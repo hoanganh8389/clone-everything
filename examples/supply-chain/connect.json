@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "apps": [
+    "Accounting intake",
+    "Inventory",
+    "Purchasing"
+  ],
+  "links": [
+    {
+      "event": "inventory.receipt.posted",
+      "from": "Inventory",
+      "to": "Accounting intake"
+    },
+    {
+      "event": "purchase.invoice.recorded",
+      "from": "Purchasing",
+      "to": "Accounting intake"
+    },
+    {
+      "event": "purchase.order.sent",
+      "from": "Purchasing",
+      "to": "Inventory"
+    },
+    {
+      "event": "inventory.receipt.posted",
+      "from": "Inventory",
+      "to": "Purchasing"
+    },
+    {
+      "event": "ledger.entry.posted",
+      "from": "Accounting intake",
+      "to": "Purchasing"
+    }
+  ],
+  "sharedMasterData": [
+    {
+      "name": "partner",
+      "apps": [
+        "Accounting intake",
+        "Inventory",
+        "Purchasing"
+      ]
+    },
+    {
+      "name": "item",
+      "apps": [
+        "Accounting intake",
+        "Inventory",
+        "Purchasing"
+      ]
+    },
+    {
+      "name": "branch",
+      "apps": [
+        "Accounting intake",
+        "Inventory",
+        "Purchasing"
+      ]
+    },
+    {
+      "name": "warehouse",
+      "apps": [
+        "Inventory",
+        "Purchasing"
+      ]
+    }
+  ],
+  "findings": []
+}

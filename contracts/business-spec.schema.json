@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/clone-everything/blob/main/contracts/business-spec.schema.json",
+  "title": "BusinessSpec (clone_everything_spec@2)",
+  "description": "One business document read into nine contracts. Each contract names the OpenSilk capability that implements it (`opensilk`); the app references those standards and never redefines them.",
+  "type": "object",
+  "required": ["schema", "app", "purpose", "contracts", "route", "fit"],
+  "properties": {
+    "schema": { "const": "clone_everything_spec@2" },
+    "app": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string" },
+    "reports": { "type": "array", "items": { "type": "string" } },
+    "outOfScope": { "type": "array", "items": { "type": "string" } },
+    "route": {
+      "description": "OpenSilk kit that builds the app.",
+      "type": "object",
+      "required": ["kit", "repo", "reason"],
+      "properties": {
+        "kit": { "enum": ["opensilk-agent-kit", "opensilk-crm-kit", "opensilk-accounting-kit", "opensilk-erp-kit"] },
+        "repo": { "type": "string", "format": "uri" },
+        "reason": { "type": "string" }
+      }
+    },
+    "fit": {
+      "type": "object",
+      "required": ["level", "reasons"],
+      "properties": {
+        "level": { "enum": ["high", "conditional", "needs-proof"] },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "required": ["entity", "masterData", "document", "workflow", "permission", "rule", "integration", "acceptance", "traceability"],
+      "properties": {
+        "entity": {
+          "description": "Entity Contract: objects, fields, relations. Implemented as an OpenSilk module.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "module" }, "items": { "type": "array", "items": { "$ref": "#/$defs/entity" } } }
+        },
+        "masterData": {
+          "description": "Master Data Contract: identity, authority, reference. OpenSilk Core owns identities; the app only references them.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "master-data" }, "items": { "type": "array", "items": { "$ref": "#/$defs/masterDataRef" } } }
+        },
+        "document": {
+          "description": "Document Contract: business documents and their lifecycle. OpenSilk documents.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "documents" }, "items": { "type": "array", "items": { "$ref": "#/$defs/document" } } }
+        },
+        "workflow": {
+          "description": "Workflow Contract: transition, guard, action. OpenSilk documents lifecycle.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "documents" }, "items": { "type": "array", "items": { "$ref": "#/$defs/transition" } } }
+        },
+        "permission": {
+          "description": "Permission Contract: roles, rights, data scope. OpenSilk authz.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "authz" }, "items": { "type": "array", "items": { "$ref": "#/$defs/role" } } }
+        },
+        "rule": {
+          "description": "Business Rule Contract: rules and invariants. The only code the app writes itself.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "app" }, "items": { "type": "array", "items": { "$ref": "#/$defs/rule" } } }
+        },
+        "integration": {
+          "description": "Integration Contract: events, API, inbox / outbox. OpenSilk sync.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "sync" }, "items": { "type": "array", "items": { "$ref": "#/$defs/integration" } } }
+        },
+        "acceptance": {
+          "description": "Acceptance Contract: acceptance criteria. See acceptance.schema.json.",
+          "$ref": "#/$defs/contract",
+          "properties": { "opensilk": { "const": "app" }, "items": { "type": "array", "items": { "$ref": "acceptance.schema.json#/$defs/test" } } }
+        },
+        "traceability": {
+          "description": "Traceability Contract: every item points back to a line of the business document.",
+          "$ref": "#/$defs/contract",
+          "properties": {
+            "opensilk": { "const": "app" },
+            "items": { "type": "array", "items": { "type": "object", "required": ["id", "section", "line"], "properties": { "id": { "type": "string" }, "section": { "type": "string" }, "line": { "type": "integer", "minimum": 1 } } } }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "contract": {
+      "type": "object",
+      "required": ["opensilk", "items"],
+      "properties": {
+        "opensilk": { "enum": ["module", "actions-api", "authz", "master-data", "documents", "sync", "web-shell", "app"] },
+        "items": { "type": "array" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["section", "line"],
+      "properties": { "section": { "type": "string" }, "line": { "type": "integer", "minimum": 1 } }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["name", "fields", "relations", "source"],
+      "properties": {
+        "name": { "type": "string" },
+        "fields": {
+          "type": "array",
+          "items": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "ref": { "type": "string", "description": "Master data this field points to." } } }
+        },
+        "relations": { "type": "array", "items": { "type": "string" } },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "masterDataRef": {
+      "type": "object",
+      "required": ["name", "authority", "usedBy"],
+      "properties": {
+        "name": { "enum": ["partner", "employee", "item", "branch", "warehouse", "unit", "account", "contact"] },
+        "authority": { "const": "opensilk-core" },
+        "usedBy": { "type": "array", "items": { "type": "string" } },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "document": {
+      "type": "object",
+      "required": ["entity", "states", "initial", "final"],
+      "properties": {
+        "entity": { "type": "string" },
+        "states": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "initial": { "type": "string" },
+        "final": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": ["entity", "from", "to", "source"],
+      "properties": {
+        "entity": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "guard": { "type": "string", "description": "Usually a business rule id (BR-n)." },
+        "action": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "role": {
+      "type": "object",
+      "required": ["name", "can", "scope", "source"],
+      "properties": {
+        "name": { "type": "string" },
+        "can": { "type": "string" },
+        "scope": { "enum": ["own", "branch", "all"] },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id", "text", "source"],
+      "properties": { "id": { "type": "string", "pattern": "^BR-\\d+$" }, "text": { "type": "string" }, "source": { "$ref": "#/$defs/source" } }
+    },
+    "integration": {
+      "type": "object",
+      "required": ["kind", "name", "text", "delivery", "source"],
+      "properties": {
+        "kind": { "enum": ["publish", "consume", "api", "other"] },
+        "name": { "type": "string" },
+        "from": { "type": "string" },
+        "text": { "type": "string" },
+        "delivery": { "enum": ["outbox", "inbox", "rest", "connector"] },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    }
+  }
+}

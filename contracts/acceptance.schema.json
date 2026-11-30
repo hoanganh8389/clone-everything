@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/clone-everything/blob/main/contracts/acceptance.schema.json",
+  "title": "Acceptance Contract",
+  "description": "Acceptance tests from the business document. The app is done when every test exists as an automated test named after its id and passes.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/test" },
+  "$defs": {
+    "test": {
+      "type": "object",
+      "required": ["id", "given", "when", "then", "raw", "rules", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^AT-\\d+$" },
+        "given": { "type": "string", "description": "Starting state. Empty when the author did not use Given / When / Then." },
+        "when": { "type": "string" },
+        "then": { "type": "string", "description": "Expected result, with the numbers the author expects." },
+        "raw": { "type": "string" },
+        "rules": { "type": "array", "items": { "type": "string", "pattern": "^BR-\\d+$" }, "description": "Business rules this test proves." },
+        "source": {
+          "type": "object",
+          "required": ["section", "line"],
+          "properties": { "section": { "type": "string" }, "line": { "type": "integer", "minimum": 1 } }
+        }
+      }
+    }
+  }
+}
