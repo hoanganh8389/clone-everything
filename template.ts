@@ -1,4 +1,11 @@
-/** The business document template written by `clone-everything new`. */
+/**
+ * The business document template written by `clone-everything new`.
+ * Kept byte-identical to `templates/business-doc.md` (checked by the tests).
+ *
+ * @module
+ */
+
+/** Markdown template of a business document. */
 export const BUSINESS_DOC_TEMPLATE: string = `# App: <name of your app>
 
 <!-- One page is enough. Plain words, no code. Delete these comments when done. -->
@@ -9,12 +16,13 @@ export const BUSINESS_DOC_TEMPLATE: string = `# App: <name of your app>
 
 ## Users and roles
 
+<!-- "their own …" = sees only own records; "their branch" = branch scope; otherwise everything. -->
 - <Role>: <what this role can do>
 - <Role>: <what this role can do>
 
 ## Master data
 
-<!-- Shared lists OpenSilk already has. Reuse them, do not recreate them. -->
+<!-- Shared lists OpenSilk Core already owns. Reference them, never recreate them. -->
 - partner (customers and suppliers)
 - employee
 - branch
@@ -27,8 +35,9 @@ export const BUSINESS_DOC_TEMPLATE: string = `# App: <name of your app>
 
 ## Workflow
 
-<!-- States of a record, in order. -->
-- <Record>: draft -> submitted -> approved -> closed
+<!-- States in order. Optional [guard: BR-n] and [action: …] apply to every step on the line. -->
+- <Record>: draft -> submitted
+- <Record>: submitted -> approved [guard: BR-1] [action: notify the owner]
 
 ## Business rules
 
@@ -41,13 +50,16 @@ export const BUSINESS_DOC_TEMPLATE: string = `# App: <name of your app>
 
 ## Integrations
 
-- <other app or system>: <what is exchanged>
+<!-- Events between apps go through the OpenSilk outbox / inbox.
+     "publishes <event>: …"  "consumes <event> from <app>: …"  "<system>: …" -->
+- publishes <app.record.happened>: <when>
+- consumes <other.app.event> from <Other app>: <what this app does with it>
 
 ## Acceptance tests
 
-<!-- One test per rule at least. "Given …, when …, then …". -->
-- AT-1: Given <state>, when <action>, then <expected result>.
-- AT-2: Given <state>, when <action>, then <expected result>.
+<!-- At least one per rule. "Given …, when …, then …". Name the rule it proves: (BR-1). -->
+- AT-1: Given <state>, when <action>, then <expected result> (BR-1).
+- AT-2: Given <state>, when <action>, then <expected result> (BR-2).
 
 ## Out of scope
 

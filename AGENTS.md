@@ -10,8 +10,10 @@ Follow [skills/clone-everything/SKILL.md](skills/clone-everything/SKILL.md). In 
 
 - `mod.ts`: pure functions (no I/O). Keep it runnable in Node, Deno, Bun and browsers. Erasable TypeScript only (no enums, namespaces or parameter properties) so Node runs it without a build.
 - `cli.ts`: I/O and argument parsing only.
-- `template.ts`: the business document template.
+- `template.ts`: the business document template, byte-identical to `templates/business-doc.md` (tested).
+- `contracts/*.schema.json`: the shape of `business-spec.json`, acceptance tests and the build report. Change the schema and `mod.ts` together.
+- `skills/clone-everything/`: the skill and its `references/`. Root `SKILL.md` is the same file with repo-relative links (tested); edit the one in `skills/` and copy it with `sed 's#](references/#](skills/clone-everything/references/#g'`.
 - Tests: `node --test` (Node ≥ 22.18). Add a test for every new finding code or section.
 - Examples in `examples/` must stay `READY`; the tests check them.
-- Claims: "10 minutes" and any token figure are targets until [BENCHMARKS.md](BENCHMARKS.md) links a measured result. Never write speed multipliers, savings percentages stated as fact, or guarantees.
+- Claims: numbers other than the 10-minute flow come only from [benchmarks/](benchmarks/README.md). The 90% figure carries "target" wherever it appears. Never write speed multipliers or guarantees.
 - Release: bump `version` in `jsr.json` and `package.json`, add a CHANGELOG entry. Publishing to JSR runs from `.github/workflows/publish.yml` on a `v*` tag.

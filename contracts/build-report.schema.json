@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hoanganh8389/clone-everything/blob/main/contracts/build-report.schema.json",
+  "title": "Build report (clone_everything_build_report@1)",
+  "description": "Filled in by the coding agent at the end of a build. Feeds the benchmark and the list of gaps in OpenSilk.",
+  "type": "object",
+  "required": ["schema", "app", "agent", "model", "steps", "tokens", "acceptance", "reused", "gaps", "interventions"],
+  "properties": {
+    "schema": { "const": "clone_everything_build_report@1" },
+    "app": { "type": "string" },
+    "agent": { "type": "string", "description": "Claude Code, Codex, Cursor, Gemini CLI…" },
+    "model": { "type": "string" },
+    "steps": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["step", "name", "targetMinutes", "minutes"],
+        "properties": {
+          "step": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "name": { "type": "string" },
+          "targetMinutes": { "type": "number" },
+          "minutes": { "type": ["number", "null"], "description": "Measured wall-clock minutes; null when not measured." }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["input", "output"],
+      "properties": { "input": { "type": ["integer", "null"] }, "output": { "type": ["integer", "null"] } }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["passed", "failed", "skipped"],
+      "properties": {
+        "passed": { "type": "array", "items": { "type": "string" } },
+        "failed": { "type": "array", "items": { "type": "string" } },
+        "skipped": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "reused": { "type": "array", "items": { "type": "string" }, "description": "OpenSilk capabilities used (module, master-data, documents, authz, sync, actions-api, web-shell)." },
+    "gaps": {
+      "type": "array",
+      "description": "Foundation pieces the agent had to write itself. Each one is an issue for OpenSilk Core or a kit.",
+      "items": {
+        "type": "object",
+        "required": ["capability", "what"],
+        "properties": { "capability": { "type": "string" }, "what": { "type": "string" } }
+      }
+    },
+    "interventions": { "type": "integer", "minimum": 0, "description": "Times a human had to step in." }
+  }
+}
