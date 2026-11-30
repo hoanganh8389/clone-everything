@@ -1,0 +1,175 @@
+{
+  "schema": "clone_everything_spec@1",
+  "app": "Contract Management",
+  "purpose": "A small services company signs 30 to 50 customer contracts a month. Contracts live in shared folders and spreadsheets, renewals are missed and nobody knows which contracts are waiting for approval. This app keeps every contract in one place, routes it for approval and warns before it expires.",
+  "roles": [
+    "Sales: creates and edits draft contracts for their own customers",
+    "Manager: approves or rejects contracts above the approval limit",
+    "Admin: manages contract types and sees every contract"
+  ],
+  "masterData": [
+    "partner (customers)",
+    "employee (sales owner)",
+    "branch"
+  ],
+  "records": [
+    {
+      "name": "Contract",
+      "fields": [
+        "number",
+        "customer",
+        "owner",
+        "contract type",
+        "start date",
+        "end date",
+        "value",
+        "currency",
+        "status"
+      ],
+      "masterData": [
+        {
+          "field": "customer",
+          "ref": "partner"
+        },
+        {
+          "field": "owner",
+          "ref": "employee"
+        }
+      ]
+    },
+    {
+      "name": "Contract type",
+      "fields": [
+        "name",
+        "approval limit",
+        "default duration in months"
+      ],
+      "masterData": []
+    },
+    {
+      "name": "Renewal reminder",
+      "fields": [
+        "contract",
+        "remind on",
+        "sent at"
+      ],
+      "masterData": []
+    }
+  ],
+  "workflows": [
+    {
+      "record": "Contract",
+      "states": [
+        "draft",
+        "submitted",
+        "approved",
+        "active",
+        "expired"
+      ]
+    },
+    {
+      "record": "Contract",
+      "states": [
+        "submitted",
+        "rejected",
+        "draft"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "BR-1",
+      "text": "Contract number is unique and generated as HD-YYYY-#### when the contract is submitted."
+    },
+    {
+      "id": "BR-2",
+      "text": "End date must be after start date."
+    },
+    {
+      "id": "BR-3",
+      "text": "A contract whose value is above the approval limit of its type needs a Manager to approve it; below the limit it is approved on submit."
+    },
+    {
+      "id": "BR-4",
+      "text": "An approved or active contract cannot be edited; a change is a new amendment contract linked to the original."
+    },
+    {
+      "id": "BR-5",
+      "text": "A renewal reminder is created 30 days before the end date of every active contract."
+    }
+  ],
+  "reports": [
+    "Contracts by status: count and total value per status, per branch",
+    "Expiring soon: active contracts ending in the next 60 days, by owner"
+  ],
+  "integrations": [
+    "Email: send the renewal reminder to the owner"
+  ],
+  "acceptanceTests": [
+    {
+      "id": "AT-1",
+      "given": "a submitted contract in 2026",
+      "when": "the number is generated",
+      "then": "it matches HD-2026-0001 and is unique",
+      "raw": "Given a submitted contract in 2026, when the number is generated, then it matches HD-2026-0001 and is unique."
+    },
+    {
+      "id": "AT-2",
+      "given": "a draft with end date before start date",
+      "when": "Sales submits it",
+      "then": "the app rejects it with a clear message",
+      "raw": "Given a draft with end date before start date, when Sales submits it, then the app rejects it with a clear message."
+    },
+    {
+      "id": "AT-3",
+      "given": "a contract type with approval limit 100,000,000 and a contract of 150,000,000",
+      "when": "Sales submits it",
+      "then": "its status is submitted and only a Manager can approve it",
+      "raw": "Given a contract type with approval limit 100,000,000 and a contract of 150,000,000, when Sales submits it, then its status is submitted and only a Manager can approve it."
+    },
+    {
+      "id": "AT-4",
+      "given": "a contract of 50,000,000 under the same type",
+      "when": "Sales submits it",
+      "then": "its status is approved",
+      "raw": "Given a contract of 50,000,000 under the same type, when Sales submits it, then its status is approved."
+    },
+    {
+      "id": "AT-5",
+      "given": "an active contract",
+      "when": "Sales tries to edit its value",
+      "then": "the app refuses and offers to create an amendment",
+      "raw": "Given an active contract, when Sales tries to edit its value, then the app refuses and offers to create an amendment."
+    },
+    {
+      "id": "AT-6",
+      "given": "an active contract ending on 2026-12-31",
+      "when": "the daily job runs on 2026-12-01",
+      "then": "one renewal reminder exists for it",
+      "raw": "Given an active contract ending on 2026-12-31, when the daily job runs on 2026-12-01, then one renewal reminder exists for it."
+    },
+    {
+      "id": "AT-7",
+      "given": "a Sales user",
+      "when": "they open the contract list",
+      "then": "they see only contracts they own",
+      "raw": "Given a Sales user, when they open the contract list, then they see only contracts they own."
+    }
+  ],
+  "outOfScope": [
+    "Electronic signature",
+    "Invoicing and payments (send those to an accounting app later)",
+    "Contract templates with clause libraries"
+  ],
+  "route": {
+    "kit": "opensilk-agent-kit",
+    "repo": "https://github.com/hoanganh8389/opensilk-agent-kit",
+    "reason": "general business app on the OpenSilk core"
+  },
+  "fit": {
+    "level": "high",
+    "reasons": [
+      "records, workflow and rules fit the shared foundation"
+    ]
+  }
+}
