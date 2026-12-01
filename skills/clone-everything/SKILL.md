@@ -7,7 +7,7 @@ description: Turn one business document (requirements, an SOP, notes on how an e
 
 OpenSilk already has the database, auth, permissions, master data, documents, workflow, API, screens and sync. **You write the business rules and nothing else.** If you start writing one of those foundation pieces, stop: it is a gap to report in the build report, not code to write.
 
-CLI, written below as `clone-everything`: `node <repo>/cli.ts …` from a clone (Node ≥ 22.18) or `deno run -A jsr:@opensilk/clone-everything/cli …`.
+CLI, written below as `clone-everything`: `npx -y github:hoanganh8389/clone-everything …` (Node ≥ 22.18), `node <repo>/cli.ts …` from a clone, or `deno run -A jsr:@opensilk/clone-everything/cli …`.
 
 ## The six steps (10 minutes)
 
