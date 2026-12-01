@@ -2,7 +2,7 @@
   "name": "clone-everything",
   "version": "0.2.0",
   "private": true,
-  "description": "Build business software with 90% of the work already done: turn one business document into a working app on OpenSilk with Claude Code, Cursor, Codex or Gemini CLI.",
+  "description": "Start with 90% done: turn one business document into a working app on OpenSilk with Claude Code, Cursor, Codex or Gemini CLI.",
   "type": "module",
   "license": "MIT",
   "bin": {
