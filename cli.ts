@@ -13,6 +13,7 @@
  */
 import process from "node:process";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { acceptanceChecklist, buildReportSkeleton, checkDoc, connect, STEPS, toSpec } from "./mod.ts";
@@ -56,7 +57,11 @@ async function exists(p: string): Promise<boolean> {
 
 async function readAsset(rel: string): Promise<string> {
   const url = new URL(rel, import.meta.url);
-  if (url.protocol === "file:") return await readFile(fileURLToPath(url), "utf8");
+  if (url.protocol === "file:") {
+    // from dist/cli.js (npm install) the assets sit one folder up
+    const here = fileURLToPath(url);
+    return await readFile(await exists(here) ? here : fileURLToPath(new URL(`../${rel}`, import.meta.url)), "utf8");
+  }
   const res = await fetch(url);
   if (!res.ok) throw new Error(`cannot download ${url} (${res.status})`);
   return await res.text();
@@ -183,7 +188,7 @@ export async function main(argv: string[]): Promise<number> {
 }
 
 const isMain = (import.meta as { main?: boolean }).main === true ||
-  (import.meta.url.startsWith("file:") && process.argv[1] !== undefined && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url)));
+  (import.meta.url.startsWith("file:") && process.argv[1] !== undefined && realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url)));
 
 if (isMain) {
   main(process.argv.slice(2)).then((code) => process.exit(code), (e) => {

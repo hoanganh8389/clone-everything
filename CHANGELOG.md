@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Installable from GitHub with npm: `npx -y github:hoanganh8389/clone-everything check <doc>`, and importable as a library (`import { checkDoc, toSpec } from "clone-everything"`). A zero-dependency build (`scripts/build.mjs`, Node's own type stripping) writes `dist/` on install, because Node does not run `.ts` files inside `node_modules`.
+- `install-skill` finds its files from `dist/` too; the CLI is detected as the entry point through npm's bin symlinks.
+
 ## 0.2.0 — 2026-12-01
 
 - BusinessSpec `clone_everything_spec@2`: nine contracts (Entity, Master Data, Document, Workflow, Permission, Business Rule, Integration, Acceptance, Traceability), each naming the OpenSilk capability that implements it.

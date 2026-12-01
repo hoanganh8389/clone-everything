@@ -6,13 +6,29 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "clone-everything": "./cli.ts"
+    "clone-everything": "./dist/cli.js"
   },
   "scripts": {
     "test": "node --test",
-    "check:examples": "node cli.ts check examples/contract-management.md && node cli.ts check examples/asset-maintenance.md && node cli.ts connect examples/supply-chain/purchasing.md examples/supply-chain/inventory.md examples/supply-chain/accounting.md"
+    "check:examples": "node cli.ts check examples/contract-management.md && node cli.ts check examples/asset-maintenance.md && node cli.ts connect examples/supply-chain/purchasing.md examples/supply-chain/inventory.md examples/supply-chain/accounting.md",
+    "build": "node --no-warnings scripts/build.mjs",
+    "prepare": "node --no-warnings scripts/build.mjs"
   },
   "engines": {
     "node": ">=22.18"
-  }
+  },
+  "exports": {
+    ".": "./dist/mod.js",
+    "./template": "./dist/template.js"
+  },
+  "files": [
+    "dist/",
+    "SKILL.md",
+    "skills/",
+    "contracts/",
+    "templates/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ]
 }
