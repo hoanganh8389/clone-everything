@@ -159,7 +159,8 @@ Clone Everything không mang framework riêng. Nó giao việc dựng cho kit Op
 | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: bán hàng, mua hàng, kho, kế toán, khách hàng |
 | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Phần mềm kế toán, hoặc ghi sổ mọi ứng dụng vào sổ cái thật |
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
-| **clone-everything** (repo này) | Một tài liệu nghiệp vụ → một ứng dụng (mục tiêu 10 phút) |
+| **clone-everything** (repo này) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
+| [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | Một file Excel → một ứng dụng chạy được |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
