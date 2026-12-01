@@ -7,7 +7,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -16,7 +16,7 @@
 
 ### One business document. One app. Ten minutes.
 
-**Build business software with 90% of the work already done. Just add your business document.**
+**Start with 90% done. Just add your business document.**
 
 Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. In 10 minutes you have a working business application with tests, built on OpenSilk instead of from a blank folder.
 
@@ -276,7 +276,7 @@ _Build less infrastructure. Build more business. Own your code. Own your data._
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
