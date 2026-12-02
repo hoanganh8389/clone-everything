@@ -1,6 +1,47 @@
-# Clone Everything
+# Clone Everything — Start with 90% done
 
 [English](README.md) · **Tiếng Việt**
+
+**Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.**
+
+<sub>Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ. Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo.</sub>
+
+Viết ra doanh nghiệp của bạn vận hành thế nào, trên một trang, bằng lời thường. Đưa cho Claude Code, Cursor, Codex hay Gemini CLI. Sau 10 phút bạn có một ứng dụng doanh nghiệp chạy được, có kiểm thử, dựng trên OpenSilk thay vì từ một thư mục trống.
+
+## Viết phần mềm bằng AI đã dễ. Nhưng...
+
+AI có thể viết cho bạn một phần mềm bán hàng, hợp đồng hay tài sản trong một buổi chiều. Giao diện đẹp. Tính năng chạy được.
+
+Rồi khi chuẩn bị dùng thật, câu hỏi bắt đầu xuất hiện:
+
+- AI thiết kế cơ sở dữ liệu đã đúng chưa? Có an toàn không?
+- Số liệu doanh thu, tồn kho, lợi nhuận có thật sự đúng không?
+- Phần mềm thứ hai bạn viết có dùng chung khách hàng, mặt hàng, hay lại phải nhập hai lần?
+- Nhân viên có thật sự thao tác được không?
+- Thêm tính năng mới, AI có làm hỏng tính năng đang chạy tốt không?
+- Khi có lỗi, có ai biết lỗi ở đâu và khôi phục thế nào không?
+- Một năm sau, bạn (hay AI agent tiếp theo) còn hiểu hệ thống, còn làm chủ nó không?
+
+Viết một phần mềm chạy được đã dễ. **Viết một phần mềm đủ tin cậy để vận hành doanh nghiệp vẫn khó.** Clone Everything bắt đầu từ tài liệu nghiệp vụ của bạn và xây trên một nền móng chung, để mỗi lần làm app bạn không phải giải lại những bài toán đó từ số 0.
+
+## Nỗi đau khi vibe code, và Clone Everything trả lời thế nào
+
+| Nỗi đau khi vibe code | Giá trị | Clone Everything làm gì |
+| --- | --- | --- |
+| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | AI không tự thiết kế từ đầu: bản ghi ánh xạ vào thực thể OpenSilk và dữ liệu gốc dùng chung (hợp đồng Entity / Master Data của BusinessSpec). |
+| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#01-chuẩn--standard) | Đăng nhập, vai trò, phạm vi dữ liệu lấy từ `authz` của OpenSilk; "của mình" / "chi nhánh mình" trong tài liệu đặt phạm vi. |
+| Demo chạy tốt, đưa vào vận hành lại phát sinh lỗi | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | `check` báo chỗ thiếu trong tài liệu trước khi viết code; "xong" nghĩa là mọi bài nghiệm thu `AT-n` trong tài liệu đều đạt. |
+| Không biết số liệu có thực sự chính xác không | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | Mỗi quy tắc có một ví dụ số liệu thật, thành một bài test. Tiền đi vào sổ kép thật qua accounting kit. |
+| Không biết lỗi ở đâu, không biết cách khôi phục | [Tin cậy](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#02-tin-cậy--trust) | Mỗi mã `BR-n` / `AT-n` lần được tới code và test; build report ghi lại đã chạy gì, đạt gì, thiếu gì. |
+| Viết thêm phần mềm khác nhưng dữ liệu không liên thông | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | `connect` kiểm nhiều tài liệu có khớp nhau không: sự kiện, outbox / inbox, định danh chung ([demo chuỗi cung ứng](examples/supply-chain/)). |
+| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#03-liền-mạch--continuity) | Khách hàng, mặt hàng, nhân viên, chi nhánh là dữ liệu gốc OpenSilk dùng chung, một định danh xuyên các app. |
+| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#04-dễ-dùng--usability) | Màn hình dùng khối danh sách, form, chi tiết, nhập / xuất chung của OpenSilk thay vì mỗi app một kiểu. |
+| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | App chạy trên lõi OpenSilk và PostgreSQL thay vì một bộ công nghệ chắp vá; hiệu năng dữ liệu lớn còn đang được đo. |
+| Thêm tính năng mới lại làm hỏng tính năng cũ | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Đổi tài liệu, không đổi code: thêm `BR-n` và `AT-n`, mọi bài nghiệm thu cũ vẫn phải đạt. |
+| Đổi AI agent hoặc developer, người mới không hiểu hệ thống | [Tiến hóa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#05-mở-rộng-và-tiến-hóa--scalability--evolvability) | Tài liệu nghiệp vụ và BusinessSpec là nguồn sự thật, người và mọi coding agent đều đọc được. |
+| AI sửa code liên tục, tốn token và thời gian | [Đơn giản](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | AI chỉ viết quy tắc nghiệp vụ của bạn, phần còn lại dùng lại. Lập kế hoạch trước, bạn duyệt rồi mới xây. |
+| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#06-đơn-giản-và-kế-thừa--simplicity--reusability) | Mỗi build report ghi OpenSilk còn thiếu gì, để lõi tốt lên và app sau bắt đầu xa hơn. |
+| Thay thế SaaS nhưng lại phụ thuộc nền tảng vibe code | [Tự chủ](https://github.com/hoanganh8389/open-silk/blob/main/README.vi.md#07-tự-chủ--sovereignty) | Coding agent nào cũng được; `docker compose up -d` trên máy chủ của bạn. Mã của bạn, CSDL của bạn, máy chủ của bạn. |
 
 <!-- opensilk:value:start -->
 > **Đừng đốt token AI để xây lại cùng một hạ tầng doanh nghiệp.**
@@ -13,12 +54,6 @@
 >
 > <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
-
-### Một tài liệu nghiệp vụ. Một ứng dụng. Mười phút.
-
-**Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.**
-
-Viết ra doanh nghiệp của bạn vận hành thế nào, trên một trang, bằng lời thường. Đưa cho Claude Code, Cursor, Codex hay Gemini CLI. Sau 10 phút bạn có một ứng dụng doanh nghiệp chạy được, có kiểm thử, dựng trên OpenSilk thay vì từ một thư mục trống.
 
 ## Vì sao làm được
 

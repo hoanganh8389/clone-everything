@@ -1,6 +1,47 @@
-# Clone Everything
+# Clone Everything — Start with 90% done
 
 **English** · [Tiếng Việt](README.vi.md)
+
+**One business document. One app. 10 minutes.**
+
+<sub>Start with 90% done. Just add your business document. The 90% figure is a design target, not a measured result.</sub>
+
+Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. In 10 minutes you have a working business application with tests, built on OpenSilk instead of from a blank folder.
+
+## Building an app with AI is easy. But...
+
+AI can write you a sales, contract or asset app in an afternoon. The UI looks great. The features work.
+
+Then, as you get ready to use it for real, the questions start:
+
+- Did the AI design the database correctly? Is it secure?
+- Are the numbers (revenue, stock, profit) actually right?
+- Will the next app you build share the same customers and items, or will you enter everything twice?
+- Can your staff actually work with it?
+- When you add a feature, will the AI break one that already works?
+- When something goes wrong, will anyone know where, and how to recover?
+- A year from now, will you (or the next AI agent) still understand the system, and still own it?
+
+Writing an app that runs has become easy. **Writing one reliable enough to run a business is still hard.** Clone Everything starts from your business document and builds on a shared foundation, so you don't solve those problems from zero every time.
+
+## The pain of vibe coding, and how Clone Everything answers it
+
+| Pain when vibe coding | Value | What Clone Everything does |
+| --- | --- | --- |
+| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | The AI doesn't design it from scratch: records map to OpenSilk entities and shared master data (BusinessSpec Entity / Master Data contracts). |
+| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/open-silk#01-standard) | Sign-in, roles and data scope come from OpenSilk `authz`; "their own" / "their branch" in your document sets the scope. |
+| The demo works, then production throws errors | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | `check` flags gaps in the document before any code; "done" means every `AT-n` acceptance test from your document passes. |
+| You don't know whether the numbers are really correct | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | Each rule has an example with real numbers, turned into a test. Money goes to a real double-entry ledger through the accounting kit. |
+| You don't know where an error is or how to recover | [Trust](https://github.com/hoanganh8389/open-silk#02-trust) | Every `BR-n` / `AT-n` id is traced into code and tests; the build report records what ran, what passed and what was missing. |
+| You build another app, but the data doesn't flow between them | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | `connect` checks that several documents fit together: events, outbox / inbox, shared identities ([supply-chain demo](#demo-three-apps-connected-by-design)). |
+| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/open-silk#03-continuity) | Customers, items, employees, branches are shared OpenSilk master data, one identity across apps. |
+| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/open-silk#04-usability) | Screens use OpenSilk's shared list, form, detail, import / export building blocks instead of a new UI per app. |
+| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Apps run on the OpenSilk core and PostgreSQL rather than an ad-hoc stack; large-scale performance is still being measured. |
+| A new feature breaks an old one | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | Change the document, not the code: add a `BR-n` and its `AT-n`, and all earlier acceptance tests must still pass. |
+| A new AI agent or developer joins and can't understand the system | [Evolvability](https://github.com/hoanganh8389/open-silk#05-scalability--evolvability) | The business document and BusinessSpec stay the source of truth, readable by people and any coding agent. |
+| The AI keeps rewriting code, burning tokens and time | [Simplicity](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | The AI writes only your business rules; everything else is reused. Plan first, build after your approval. |
+| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/open-silk#06-simplicity--reusability) | Each build report lists what OpenSilk was missing, so the core improves and the next app starts further ahead. |
+| You replace SaaS, only to depend on a vibe-coding platform | [Sovereignty](https://github.com/hoanganh8389/open-silk#07-sovereignty) | Any coding agent; `docker compose up -d` on your own server. Your code, your database, your server. |
 
 <!-- opensilk:value:start -->
 > **Stop wasting AI tokens rebuilding the same business infrastructure.**
@@ -13,12 +54,6 @@
 >
 > <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
-
-### One business document. One app. Ten minutes.
-
-**Start with 90% done. Just add your business document.**
-
-Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. In 10 minutes you have a working business application with tests, built on OpenSilk instead of from a blank folder.
 
 ## Why this works
 
