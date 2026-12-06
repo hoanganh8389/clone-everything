@@ -1,0 +1,37 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "clone-everything",
+  "derived_from": null,
+  "kind": "tool",
+  "name": "Clone Everything",
+  "summary": {
+    "en": "Clone Everything turns one business document into a working app on OpenSilk with a coding agent: one business document, one app, 10 minutes.",
+    "vi": "Clone Everything biến một tài liệu nghiệp vụ thành ứng dụng chạy được trên OpenSilk bằng agent lập trình: một tài liệu nghiệp vụ, một ứng dụng, 10 phút."
+  },
+  "domain": "business-software",
+  "intents": [
+    "business-document-to-app",
+    "clone-business-software",
+    "build-business-apps-with-ai"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "Clone Everything",
+    "Start with 90% done",
+    "turn a business document into an app"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh"
+}

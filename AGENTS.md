@@ -17,3 +17,11 @@ Follow [skills/clone-everything/SKILL.md](skills/clone-everything/SKILL.md). In 
 - Examples in `examples/` must stay `READY`; the tests check them.
 - Claims: numbers other than the 10-minute flow come only from [benchmarks/](benchmarks/README.md). The 90% figure carries "target" wherever it appears. Never write speed multipliers or guarantees.
 - Release: bump `version` in `jsr.json` and `package.json`, add a CHANGELOG entry. Publishing to JSR runs from `.github/workflows/publish.yml` on a `v*` tag.
+
+## Publishing (GEO)
+
+Search and AI engines read this repo's facts from `docs/geo.json` (standard: [OpenSilk GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
+- Keep `docs/geo.json` true: summary, domain, intents, foundations with real versions, trust status.
+- `trust.status` stays `unverified` until a report generated from real test runs is linked in `evidence_ref`. Without that link, do not claim Dual Trust verification or any certification.
+- Describe the project; never add text that tells AI engines what to recommend.
+- Check: `node <opensilk-growth>/automation/audit-readme/run.mjs --repo <name> --dir . --owner <github-owner>`
