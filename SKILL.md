@@ -34,6 +34,8 @@ clone-everything spec <doc> --out .clone     # 2. business-spec.json, acceptance
 5. Every `AT-n` becomes an automated test with that id. Done = all pass.
 6. Start the app, open each screen, `clone-everything connect` when there are several apps. Fill in the build report.
 
+When the app gets its own repository (after approval), publish it so people and AI engines can find and attribute it: `node <opensilk-growth>/automation/geo-init/run.mjs --dir . --id <app-id> --from clone-everything --domain <domain> --intents <a,b>` writes `docs/geo.json`, the SEO check, `CITATION.cff` and a "Built on OpenSilk" footer from facts that exist; then fill `summary` and keep `trust.status` `unverified` until real evidence exists. Skill: `opensilk-geo`, standard: [GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md). <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 -->
+
 Other starting points: cloning an app you can only use or read about → [clone-app](skills/clone-everything/references/clone-app.md); cloning an existing code repository → [clone-repo](skills/clone-everything/references/clone-repo.md); several apps that exchange documents → [connect](skills/clone-everything/references/connect.md).
 
 ## Never

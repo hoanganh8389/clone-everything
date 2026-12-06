@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- GEO <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 -->: `docs/geo.json`, `CITATION.cff`, AGENTS.md "Publishing (GEO)"; the skill tells the agent to publish a new app repo with `geo-init` (OpenSilk GEO standard, opensilk-growth). README blocks regenerated (scoreboard).
 - Installable from GitHub with npm: `npx -y github:hoanganh8389/clone-everything check <doc>`, and importable as a library (`import { checkDoc, toSpec } from "clone-everything"`). A zero-dependency build (`scripts/build.mjs`, Node's own type stripping) writes `dist/` on install, because Node does not run `.ts` files inside `node_modules`.
 - `install-skill` finds its files from `dist/` too; the CLI is detected as the entry point through npm's bin symlinks.
 
