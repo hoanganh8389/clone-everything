@@ -33,5 +33,11 @@
     "Start with 90% done",
     "turn a business document into an app"
   ],
-  "author": "Johnny Chu - Chu Hoàng Anh"
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
 }
