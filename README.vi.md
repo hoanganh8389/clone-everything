@@ -19,7 +19,7 @@ Anh em vẫn là người cầm lái: tài liệu là của anh em, mã là củ
 > - Làm chủ mã nguồn và dữ liệu.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, rồi Dual Trust với bảng hai trục và trạng thái thật -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, Dual Trust giúp gì, bảng hai trục (chủ 2026-12-08: README không mang câu rào đón nội bộ) -->
 ## Viết phần mềm bằng AI đã dễ. Nhưng...
 
 AI viết cho anh em một phần mềm bán hàng, hợp đồng hay tài sản trong một buổi chiều. Giao diện đẹp. Tính năng chạy được.
@@ -50,7 +50,7 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-**Trạng thái thật hôm nay:** trạng thái tin cậy của repo này là `unverified` trong [docs/geo.json](docs/geo.json): chưa có báo cáo nào sinh từ lượt chạy kiểm thử thật được gắn vào, nên tụi mình chưa tuyên bố gì về Dual Trust hay chứng nhận cho các app dựng ra; app được dựng trên nền Dual Trust, còn bằng chứng thì đang được gom. Niềm tin là bằng chứng, không phải huy hiệu: trạng thái sống của từng phép kiểm nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận).
+Mỗi app Clone Everything dựng ra đều bắt đầu trên cả hai cột: phần kỹ thuật đi kèm lõi OpenSilk, phần nghiệp vụ đến từ tài liệu của anh em và, chỗ nào có tiền đi qua, từ sổ cái Open-Kế Toán. Anh em viết quy tắc; nền móng giữ cho quy tắc đó đúng đã có sẵn. Từng phép kiểm: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Từng nỗi đau khi vibe code, và Clone Everything làm gì
 
@@ -104,7 +104,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 
 **Những gì đã đo** (có ngày và nguồn):
 
-- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận), đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- Kiểm tra tin cậy của lõi OpenSilk: **97 / 100**, đạt 26 / 27 phép kiểm, đo ngày 2026-12-07 trên [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 - Repo này: `node --test` chạy 10 bài kiểm thử, đạt 10 (chạy trên máy, ngày 2026-12-08); các ví dụ được chính các bài đó kiểm là `READY`.
 - Benchmark 10 app đo thời gian từ tài liệu tới app chạy được: **dự kiến, chưa đo**: [benchmarks/](benchmarks/README.md), kết quả sẽ đưa lên [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 

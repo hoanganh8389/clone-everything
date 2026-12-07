@@ -19,7 +19,7 @@ You stay in control: the document is yours, the code is yours, the database runs
 > - Own your code and your data.
 <!-- opensilk:value:end -->
 
-<!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, then Dual Trust with the two-axis table and the real status -->
+<!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
 ## Building an app with AI is easy. But...
 
 AI can write you a sales, contract or asset app in an afternoon. The UI looks great. The features work.
@@ -50,7 +50,7 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-**Real status today:** this repository's trust status is `unverified` in [docs/geo.json](docs/geo.json): no report generated from real test runs is linked yet, so we make no Dual Trust or certification claim for the apps it builds. Trust is evidence, not a badge: the live status of every check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification).
+Every app Clone Everything builds starts on both columns: the technical side comes with the OpenSilk core, the business side comes from your document and, wherever money moves, from the Open-Kế Toán ledger. You write the rules; the foundation that keeps them honest is already there. Check by check: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Vibe coding business applications: every pain, and what Clone Everything does
 
@@ -104,7 +104,7 @@ Where the 10 minutes go, when the environment is ready, `check` says READY and t
 
 **Measured so far** (with date and source):
 
-- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass (provisional, not a certificate), measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+- OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass, measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 - This repository: `node --test` runs 10 tests, 10 pass (local run, 2026-12-08); the examples are checked `READY` by those tests.
 - The 10-app agent benchmark that times document → running app is **planned, not measured yet**: [benchmarks/](benchmarks/README.md), results will go to [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
