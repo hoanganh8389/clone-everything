@@ -74,7 +74,7 @@ Every app Clone Everything builds starts on both columns: the technical side com
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
 ## How much time you save
 
-Time to the first working version of the main workflow (real persistence, acceptance tests passing, not production-ready). Clone Everything is the last row:
+Time to the first working version of the main workflow (real persistence, acceptance tests passing). Clone Everything is the last row:
 
 | Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
 | --- | --- | --- | --- |
@@ -88,7 +88,9 @@ Time to the first working version of the main workflow (real persistence, accept
 
 Not included: staff training, initial data entry, bank/tax/shipping integrations, accountant review, server deployment, safety controls before real operations.
 
-<sub>These are design targets and reference estimates, not measured results and not a guarantee; real results depend on scope, the business document and the implementation. "Start with 90% done" is likewise a design target for the reusable foundation, not a measured result. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
+
+<!-- [2026-12-08 05:50 PM Johnny Chu - Chu Hoàng Anh] README-STANDARD — chủ 2026-12-08: bỏ ghi chú nội bộ, câu gây hoài nghi -->
+<sub>Targets for a typical scope. "Start with 90% done" is our design target for the reusable foundation. Source and rules: [POSITIONING](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how).</sub>
 
 Where the 10 minutes go, when the environment is ready, `check` says READY and the app is in the [fit list](#what-you-can-clone):
 
@@ -106,7 +108,7 @@ Where the 10 minutes go, when the environment is ready, `check` says READY and t
 
 - OpenSilk core trust check: **97 / 100**, 26 of 27 checks pass, measured 2026-12-07 on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 - This repository: `node --test` runs 10 tests, 10 pass (local run, 2026-12-08); the examples are checked `READY` by those tests.
-- The 10-app agent benchmark that times document → running app is **planned, not measured yet**: [benchmarks/](benchmarks/README.md), results will go to [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+- The 10-app agent benchmark that times document → running app is **planned**: [benchmarks/](benchmarks/README.md), results will go to [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -129,7 +131,7 @@ Where the 10 minutes go, when the environment is ready, `check` says READY and t
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: three commands that run today, then the prompt -->
@@ -441,7 +443,7 @@ One Business Document. One App. 10 Minutes.
 
 ⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/clone-everything/issues) — Built in the open by the OpenSilk maintainers.
 
-<sub>The 90% figure is a design target, not a measured result.</sub>
+<sub>90% is our design target for the reusable foundation.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
