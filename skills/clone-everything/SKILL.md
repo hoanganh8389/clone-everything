@@ -9,6 +9,10 @@ OpenSilk already has the database, auth, permissions, master data, documents, wo
 
 CLI, written below as `clone-everything`: `npx -y github:hoanganh8389/clone-everything …` (Node ≥ 22.18), `node <repo>/cli.ts …` from a clone, or `deno run -A jsr:@opensilk/clone-everything/cli …`.
 
+## Before you start: is an app the right answer? <!-- [2026-12-12 10:18 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
+
+If the user handed over a business document and asked for the app, go straight to the six steps. Only when it is open whether to build at all (one calculation, a personal list, a need an existing app already covers), choose the route with AgentLess: use the installed `agentless` skill, or read https://raw.githubusercontent.com/hoanganh8389/agentless-skill/be82c721fc20c548cafa5cca35eb86967070e749/skills/agentless/SKILL.md once. If neither is available, take the simplest route that protects the user's data, money and access, and say so.
+
 ## The six steps (10 minutes)
 
 | Step | Minutes | Read |
