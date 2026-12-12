@@ -11,6 +11,15 @@ node <kit>/tools/opensilk.mjs plan --project <app> --need <needs>
 node <kit>/tools/opensilk.mjs fetch --project <app>
 ```
 
+Then give the app its project skeleton <!-- [2026-12-13 02:57 AM Johnny Chu - Chu Hoàng Anh] BAS-12 -->. Save the confirmed business document as `<app>/docs/BUSINESS-SPEC.md` first, so the skeleton does not add an empty one:
+
+```bash
+node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run   # show the list
+node <kit>/tools/opensilk.mjs starter --project <app> --need <needs>             # never overwrites a file
+```
+
+It adds the canon, architecture rules, domain model, capability map, acceptance record, `CONTRIBUTING.md` and agent instructions. Decide each row of `docs/CAPABILITY-MAP.md` (reuse, adapt or write) before writing code. In `docs/ACCEPTANCE.md`, keep the `AT-n` ids of `.clone/acceptance-tests.md`; do not number them again.
+
 Read the sources' `AGENTS.md`, then only the files the plan lists. Generate one module for the app with the core's module generator or the kit's starter (the kit says which). Name it after the app.
 
 ## Step 4: map each contract

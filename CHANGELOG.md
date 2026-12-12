@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- SKILL, build step 3: after `fetch`, the kit's `starter` command adds the project skeleton (canon, architecture, domain model, capability map, acceptance, contributing). The confirmed business document is kept as `docs/BUSINESS-SPEC.md`. <!-- [2026-12-13 02:57 AM Johnny Chu - Chu Hoàng Anh] BAS-12 -->
 - SKILL: the pinned AgentLess commit is now experimental.3, which suggests an existing app before code for common business needs. <!-- [2026-12-12 10:56 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PIN -->
 - SKILL: when it is open whether to build at all, the route is chosen with the [AgentLess](https://github.com/hoanganh8389/agentless-skill) skill at a pinned commit, with a built-in fallback. A request with a business document still goes straight to the six steps. <!-- [2026-12-12 10:18 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
 - GEO <!-- [2026-12-06 10:37 PM Johnny Chu - Chu Hoàng Anh] GEO-1 -->: `docs/geo.json`, `CITATION.cff`, AGENTS.md "Publishing (GEO)"; the skill tells the agent to publish a new app repo with `geo-init` (OpenSilk GEO standard, opensilk-growth). README blocks regenerated (scoreboard).

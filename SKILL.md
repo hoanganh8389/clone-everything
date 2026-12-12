@@ -34,7 +34,7 @@ clone-everything spec <doc> --out .clone     # 2. business-spec.json, acceptance
 ```
 
 3. Show the user the plan (contracts, `route.kit`, what is reused, what you write). **Wait for approval.**
-4. Follow the kit in `route.kit` (its own skill: plan → fetch → read only listed files). Build one module: entities, rules (`BR-n` comments), transitions, roles mapped to the core permission model.
+4. Follow the kit in `route.kit` (its own skill: plan → fetch → starter (project skeleton) → read only listed files). Build one module: entities, rules (`BR-n` comments), transitions, roles mapped to the core permission model.
 5. Every `AT-n` becomes an automated test with that id. Done = all pass.
 6. Start the app, open each screen, `clone-everything connect` when there are several apps. Fill in the build report.
 
