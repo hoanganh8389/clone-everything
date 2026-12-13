@@ -13,7 +13,8 @@
   "intents": [
     "business-document-to-app",
     "clone-business-software",
-    "build-business-apps-with-ai"
+    "build-business-apps-with-ai",
+    "less-rebuilding"
   ],
   "foundations": [
     {
