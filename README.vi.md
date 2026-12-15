@@ -9,6 +9,23 @@ Anh em viết ra doanh nghiệp mình vận hành thế nào, trên một trang,
 
 Anh em vẫn là người cầm lái: tài liệu là của anh em, mã là của anh em, cơ sở dữ liệu chạy trên máy chủ của anh em. Agent chỉ tốn thời gian và token vào quy tắc nghiệp vụ riêng, vì đăng nhập, phân quyền, danh mục, chứng từ, quy trình duyệt và đồng bộ đã có sẵn. Nghiệp vụ đổi thì sửa một trang tài liệu rồi đóng gói lại, xong.
 
+<!-- opensilk:campaign:start -->
+<p align="center"><a href="https://github.com/hoanganh8389/open-silk"><img src="https://raw.githubusercontent.com/hoanganh8389/opensilk-growth/main/brand/kill-saas-now.vi.svg" alt="BỎ SAAS NGAY. 10 phút. 90% đã xong. Nếu bạn muốn." width="720"></a></p>
+
+**BỎ SAAS NGAY. 10 phút. 90% đã xong. Nếu bạn muốn.**
+
+**Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.**
+
+- **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+
+**Repo này: Thôi xây lại.**
+
+<sub>Bỏ nghĩa là tự chọn dừng thuê bao, sau khi đã chuyển dữ liệu, sao lưu và nghiệm thu. Thấy SaaS vẫn hợp thì cứ giữ.</sub>
+<!-- opensilk:campaign:end -->
+
 <!-- opensilk:value:start -->
 > **Agent Less. Build More.** Tại sao phải trả tiền cho AI để giải quyết lại một vấn đề đã được giải quyết?
 >
@@ -357,21 +374,24 @@ Clone Everything không mang framework riêng. Nó giao việc dựng cho kit Op
 <!-- opensilk:footer:start -->
 ---
 
-## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+## [BỎ SAAS NGAY](https://github.com/hoanganh8389/open-silk)
 
-**Bắt đầu với 90% đã hoàn tất** (mục tiêu).
+**10 phút. 90% đã xong. Nếu bạn muốn.**
 
-Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút (mục tiêu).
+Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 
-Không cần xây dựng mọi thứ từ đầu. Chỉ cần tập trung vào nghiệp vụ đặc thù của bạn.
+- **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
+- **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
+- **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
+- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
 
-Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
+Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
+
+Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
 ⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/clone-everything/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
-
-<sub>90% là mục tiêu thiết kế cho phần nền móng dùng lại được.</sub>
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
