@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Skill: the pinned AgentLess commit is now v0.1.1 (`94f4d4b`), which adds how to read business rules written as Silk Threads. The normal workflow is unchanged. <!-- [2026-12-15 04:14 PM Johnny Chu - Chu Hoàng Anh] MAT-14 ON-06 -->
 - SKILL, build step 3: after `fetch`, the kit's `starter` command adds the project skeleton (canon, architecture, domain model, capability map, acceptance, contributing). The confirmed business document is kept as `docs/BUSINESS-SPEC.md`. <!-- [2026-12-13 02:57 AM Johnny Chu - Chu Hoàng Anh] BAS-12 -->
 - SKILL: the pinned AgentLess commit is now experimental.3, which suggests an existing app before code for common business needs. <!-- [2026-12-12 10:56 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PIN -->
 - SKILL: when it is open whether to build at all, the route is chosen with the [AgentLess](https://github.com/hoanganh8389/agentless-skill) skill at a pinned commit, with a built-in fallback. A request with a business document still goes straight to the six steps. <!-- [2026-12-12 10:18 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
