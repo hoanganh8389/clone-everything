@@ -11,7 +11,7 @@ CLI, written below as `clone-everything`: `npx -y github:hoanganh8389/clone-ever
 
 ## Before you start: is an app the right answer? <!-- [2026-12-12 10:18 PM Johnny Chu - Chu Hoàng Anh] AGENTLESS-PILOT -->
 
-If the user handed over a business document and asked for the app, go straight to the six steps. Only when it is open whether to build at all (one calculation, a personal list, a need an existing app already covers), choose the route with AgentLess: use the installed `agentless` skill, or read https://raw.githubusercontent.com/hoanganh8389/agentless-skill/5c85518e2b29d13f9cf8ddb550f78abfa68892fe/skills/agentless/SKILL.md once. If neither is available, take the simplest route that protects the user's data, money and access, and say so.
+If the user handed over a business document and asked for the app, go straight to the six steps. Only when it is open whether to build at all (one calculation, a personal list, a need an existing app already covers), choose the route with AgentLess: use the installed `agentless` skill, or read https://raw.githubusercontent.com/hoanganh8389/agentless-skill/94f4d4b8ad8e5ed1f5a7a9441821728d26c43d55/skills/agentless/SKILL.md once. If neither is available, take the simplest route that protects the user's data, money and access, and say so.
 
 ## The six steps (10 minutes)
 
