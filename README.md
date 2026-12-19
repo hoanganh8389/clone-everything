@@ -27,6 +27,8 @@ You stay in control: the document is yours, the code is yours, the database runs
 <!-- opensilk:campaign:end -->
 
 <!-- opensilk:value:start -->
+> **AI has intelligence. Silks give it experience.**
+>
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
 > - **Less Rebuilding:** reuse the OpenSilk foundation.
@@ -37,7 +39,7 @@ You stay in control: the document is yours, the code is yours, the database runs
 >
 > [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open Library](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for AI-built, accounting-connected business software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
@@ -256,7 +258,7 @@ Install this skill on its own with `npx skills add hoanganh8389/clone-everything
 | [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) | Open Library: the AI Knowledge & Capability Library (WordPress plugin, read-only intake, verified sync, agent API) | Less Rewriting |
 | [opensilk-pilot](https://github.com/hoanganh8389/opensilk-pilot) | Pilot: stock transfer between two stores, built with the Business App Starter | Less Rebuilding |
 
-_The more we build, the less we need to build again._
+_More projects. More Silks. More experience to inherit._
 <!-- opensilk:ecosystem:end -->
 
 ## Demo: from a business document to a running app
