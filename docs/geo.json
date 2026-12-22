@@ -6,8 +6,8 @@
   "kind": "tool",
   "name": "Clone Everything",
   "summary": {
-    "en": "Clone Everything turns one business document into a working app on OpenSilk with a coding agent: one business document, one app, 10 minutes (target).",
-    "vi": "Clone Everything biến một tài liệu nghiệp vụ thành ứng dụng chạy được trên OpenSilk bằng agent lập trình: một tài liệu nghiệp vụ, một ứng dụng, 10 phút (mục tiêu)."
+    "en": "Clone Everything turns one business document into a working app on OpenSilk with a coding agent: one business document, one app, 10 minutes.",
+    "vi": "Clone Everything biến một tài liệu nghiệp vụ thành ứng dụng chạy được trên OpenSilk bằng agent lập trình: một tài liệu nghiệp vụ, một ứng dụng, 10 phút."
   },
   "domain": "business-software",
   "intents": [

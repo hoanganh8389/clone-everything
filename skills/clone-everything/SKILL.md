@@ -1,6 +1,6 @@
 ---
 name: clone-everything
-description: Turn one business document (requirements, an SOP, notes on how an existing app or repository works) into a working business application on OpenSilk in about 10 minutes (target), with a BusinessSpec of nine contracts and acceptance tests. Use when the user hands over a business document or spec, asks to clone / rebuild an internal app or an existing repository, or wants several apps (purchasing, inventory, accounting…) that connect through events.
+description: Turn one business document (requirements, an SOP, notes on how an existing app or repository works) into a working business application on OpenSilk in about 10 minutes, with a BusinessSpec of nine contracts and acceptance tests. Use when the user hands over a business document or spec, asks to clone / rebuild an internal app or an existing repository, or wants several apps (purchasing, inventory, accounting…) that connect through events.
 ---
 
 # Clone Everything: one business document, one app
