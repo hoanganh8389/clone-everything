@@ -3,7 +3,8 @@
 [English](README.md) · **Tiếng Việt**
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mở đầu nói với anh em dev; nhãn "mục tiêu" chuyển xuống phần con số -->
-**Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút (mục tiêu).**
+<!-- [2026-12-22 02:28 PM Johnny Chu - Chu Hoàng Anh] KSN — chủ 2026-12-22: "10 phút" / "90% đã xong" là tuyên bố, bỏ (target) / (mục tiêu) -->
+**Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.**
 
 Anh em viết ra doanh nghiệp mình vận hành thế nào, trên một trang, bằng lời thường. Đưa cho Claude Code, Cursor, Codex hay Gemini CLI. Mục tiêu là sau 10 phút anh em có một ứng dụng doanh nghiệp chạy được, có kiểm thử, dựng trên OpenSilk chứ không phải từ một thư mục trống.
 

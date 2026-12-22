@@ -3,7 +3,8 @@
 **English** · [Tiếng Việt](README.vi.md)
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — opening talks to developers; the target label moved to the numbers section -->
-**One business document. One app. 10 minutes (target).**
+<!-- [2026-12-22 02:28 PM Johnny Chu - Chu Hoàng Anh] KSN — chủ 2026-12-22: "10 phút" / "90% đã xong" là tuyên bố, bỏ (target) / (mục tiêu) -->
+**One business document. One app. 10 minutes.**
 
 Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. The target is 10 minutes to a working business application with tests, built on OpenSilk instead of from a blank folder.
 
