@@ -6,7 +6,7 @@
 <!-- [2026-12-22 02:28 PM Johnny Chu - Chu Hoàng Anh] KSN — chủ 2026-12-22: "10 phút" / "90% đã xong" là tuyên bố, bỏ (target) / (mục tiêu) -->
 **Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.**
 
-Anh em viết ra doanh nghiệp mình vận hành thế nào, trên một trang, bằng lời thường. Đưa cho Claude Code, Cursor, Codex hay Gemini CLI. Mục tiêu là sau 10 phút anh em có một ứng dụng doanh nghiệp chạy được, có kiểm thử, dựng trên OpenSilk chứ không phải từ một thư mục trống.
+Anh em viết ra doanh nghiệp mình vận hành thế nào, trên một trang, bằng lời thường. Đưa cho Claude Code, Cursor, Codex hay Gemini CLI. Mục tiêu là sau 10 phút anh em có một ứng dụng doanh nghiệp chạy được, có kiểm thử, dựng trên Open Backend chứ không phải từ một thư mục trống.
 
 Anh em vẫn là người cầm lái: tài liệu là của anh em, mã là của anh em, cơ sở dữ liệu chạy trên máy chủ của anh em. Agent chỉ tốn thời gian và token vào quy tắc nghiệp vụ riêng, vì đăng nhập, phân quyền, danh mục, chứng từ, quy trình duyệt và đồng bộ đã có sẵn. Nghiệp vụ đổi thì sửa một trang tài liệu rồi đóng gói lại, xong.
 
@@ -20,7 +20,7 @@ Anh em vẫn là người cầm lái: tài liệu là của anh em, mã là củ
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **Repo này: Thôi xây lại.**
 
@@ -32,15 +32,15 @@ Anh em vẫn là người cầm lái: tài liệu là của anh em, mã là củ
 >
 > **Agent Less. Build More.** Tại sao phải trả tiền cho AI để giải quyết lại một vấn đề đã được giải quyết?
 >
-> - **Less Rebuilding:** dùng lại nền tảng OpenSilk.
+> - **Less Rebuilding:** dùng lại nền tảng Open Backend.
 > - **Less Rewriting:** dùng lại năng lực đã có trong Open BA.
 > - **Less Rediscovery:** dùng lại tri thức nghiệp vụ qua Silk Thread.
 >
 > **Repo này — Less Rebuilding:** một tài liệu nghiệp vụ thành app trên nền có sẵn.
 >
-> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Thử AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [Xem benchmark](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — Framework Neuralese mã nguồn mở tích lũy kinh nghiệm thực tế để AI xây phần mềm doanh nghiệp liên thông kế toán.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
+> **Open Backend — Nền tảng backend mã nguồn mở, tự host được, dẫn dắt bằng kinh nghiệm, cho lập trình viên và AI Agent.** Open Neuralese, chuẩn ngữ nghĩa mở giúp agent AI tìm và dùng lại tri thức, năng lực nghiệp vụ, hiện là bản nháp. Sổ đúng. Dữ liệu của mình.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau, Dual Trust giúp gì, bảng hai trục (chủ 2026-12-08: README không mang câu rào đón nội bộ) -->
@@ -62,9 +62,9 @@ Viết một phần mềm chạy được đã dễ. **Viết một phần mềm
 
 ### Vì sao cần Dual Trust
 
-AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Vì vậy mỗi app Clone Everything dựng ra đứng trên hai thứ: **chuẩn kỹ thuật** lấy từ OpenSilk Core, và **chuẩn nghiệp vụ** lấy từ Business Specs (tài liệu của anh em, đọc thành BusinessSpec) cùng Open-Kế Toán (sổ kép thật).
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Vì vậy mỗi app Clone Everything dựng ra đứng trên hai thứ: **chuẩn kỹ thuật** lấy từ Open Backend Core, và **chuẩn nghiệp vụ** lấy từ Business Specs (tài liệu của anh em, đọc thành BusinessSpec) cùng Open-Kế Toán (sổ kép thật).
 
-| Technical Trust (OpenSilk Core) | Business Trust (Business Specs + Open-Kế Toán) |
+| Technical Trust (Open Backend Core) | Business Trust (Business Specs + Open-Kế Toán) |
 | --- | --- |
 | Bảo mật | Chuẩn nghiệp vụ |
 | Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
@@ -74,25 +74,25 @@ AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Như
 | Khôi phục hệ thống | Kiểm soát kế toán |
 | SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-Mỗi app Clone Everything dựng ra đều bắt đầu trên cả hai cột: phần kỹ thuật đi kèm lõi OpenSilk, phần nghiệp vụ đến từ tài liệu của anh em và, chỗ nào có tiền đi qua, từ sổ cái Open-Kế Toán. Anh em viết quy tắc; nền móng giữ cho quy tắc đó đúng đã có sẵn. Từng phép kiểm: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+Mỗi app Clone Everything dựng ra đều bắt đầu trên cả hai cột: phần kỹ thuật đi kèm lõi Open Backend, phần nghiệp vụ đến từ tài liệu của anh em và, chỗ nào có tiền đi qua, từ sổ cái Open-Kế Toán. Anh em viết quy tắc; nền móng giữ cho quy tắc đó đúng đã có sẵn. Từng phép kiểm: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Từng nỗi đau khi vibe code, và Clone Everything làm gì
 
 | Nỗi đau khi vibe code | Giá trị | Clone Everything làm gì |
 | --- | --- | --- |
-| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | AI không tự thiết kế từ đầu: bản ghi ánh xạ vào thực thể OpenSilk và dữ liệu gốc dùng chung (hợp đồng Entity / Master Data của BusinessSpec). |
-| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Đăng nhập, vai trò, phạm vi dữ liệu lấy từ `authz` của OpenSilk; "của mình" / "chi nhánh mình" trong tài liệu đặt phạm vi. |
+| Không biết AI thiết kế cơ sở dữ liệu đúng chưa | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | AI không tự thiết kế từ đầu: bản ghi ánh xạ vào thực thể Open Backend và dữ liệu gốc dùng chung (hợp đồng Entity / Master Data của BusinessSpec). |
+| Không biết hệ thống có lỗ hổng bảo mật không | [Chuẩn](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Đăng nhập, vai trò, phạm vi dữ liệu lấy từ `authz` của Open Backend; "của mình" / "chi nhánh mình" trong tài liệu đặt phạm vi. |
 | Demo chạy tốt, đưa vào vận hành lại phát sinh lỗi | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | `check` báo chỗ thiếu trong tài liệu trước khi viết code; "xong" nghĩa là mọi bài nghiệm thu `AT-n` trong tài liệu đều đạt. |
 | Không biết số liệu có thực sự chính xác không | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Mỗi quy tắc có một ví dụ số liệu thật, thành một bài test. Tiền đi vào sổ kép thật qua accounting kit. |
 | Không biết lỗi ở đâu, không biết cách khôi phục | [Tin cậy](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Mỗi mã `BR-n` / `AT-n` lần được tới code và test; build report ghi lại đã chạy gì, đạt gì, thiếu gì. |
 | Viết thêm phần mềm khác nhưng dữ liệu không liên thông | [Liền mạch](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | `connect` kiểm nhiều tài liệu có khớp nhau không: sự kiện, outbox / inbox, định danh chung ([demo chuỗi cung ứng](examples/supply-chain/)). |
-| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Khách hàng, mặt hàng, nhân viên, chi nhánh là dữ liệu gốc OpenSilk dùng chung, một định danh xuyên các app. |
-| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Màn hình dùng khối danh sách, form, chi tiết, nhập / xuất chung của OpenSilk thay vì mỗi app một kiểu. |
-| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | App chạy trên lõi OpenSilk và PostgreSQL thay vì một bộ công nghệ chắp vá; hiệu năng dữ liệu lớn còn đang được đo. |
+| Mỗi phần mềm một bộ danh mục, phải nhập liệu nhiều lần | [Liền mạch](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Khách hàng, mặt hàng, nhân viên, chi nhánh là dữ liệu gốc Open Backend dùng chung, một định danh xuyên các app. |
+| Giao diện đẹp nhưng nhân viên thao tác khó khăn | [Dễ dùng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Màn hình dùng khối danh sách, form, chi tiết, nhập / xuất chung của Open Backend thay vì mỗi app một kiểu. |
+| Dữ liệu ngày càng nhiều, phần mềm ngày càng chậm | [Mở rộng](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | App chạy trên lõi Open Backend và PostgreSQL thay vì một bộ công nghệ chắp vá; hiệu năng dữ liệu lớn còn đang được đo. |
 | Thêm tính năng mới lại làm hỏng tính năng cũ | [Tiến hóa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Đổi tài liệu, không đổi code: thêm `BR-n` và `AT-n`, mọi bài nghiệm thu cũ vẫn phải đạt. |
 | Đổi AI agent hoặc developer, người mới không hiểu hệ thống | [Tiến hóa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Tài liệu nghiệp vụ và BusinessSpec là nguồn sự thật, người và mọi coding agent đều đọc được. |
 | AI sửa code liên tục, tốn token và thời gian | [Đơn giản](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | AI chỉ viết quy tắc nghiệp vụ của anh em, phần còn lại dùng lại. Lập kế hoạch trước, anh em duyệt rồi mới xây. |
-| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Mỗi build report ghi OpenSilk còn thiếu gì, để lõi tốt lên và app sau bắt đầu xa hơn. |
+| Hàng nghìn người cùng viết lại những tính năng giống nhau | [Kế thừa](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Mỗi build report ghi Open Backend còn thiếu gì, để lõi tốt lên và app sau bắt đầu xa hơn. |
 | Thay thế SaaS nhưng lại phụ thuộc nền tảng vibe code | [Tự chủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#giá-trị) | Coding agent nào cũng được; `docker compose up -d` trên máy chủ của anh em. Mã của mình, CSDL của mình, máy chủ của mình. |
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: nguyên bảng thời gian từ POSITIONING, nhãn "mục tiêu" một lần, số đã đo có ngày và nguồn -->
@@ -100,7 +100,7 @@ Mỗi app Clone Everything dựng ra đều bắt đầu trên cả hai cột: p
 
 Thời gian tới bản chạy được đầu tiên của luồng chính (lưu dữ liệu thật, qua kiểm thử nghiệm thu, chưa phải bản vận hành chính thức). Clone Everything là dòng cuối:
 
-| Loại phần mềm | Từ đầu (ước tính) | OpenSilk, chưa dùng skill (mục tiêu) | OpenSilk + skill (mục tiêu) |
+| Loại phần mềm | Từ đầu (ước tính) | Open Backend, chưa dùng skill (mục tiêu) | Open Backend + skill (mục tiêu) |
 | --- | --- | --- | --- |
 | Kế toán doanh nghiệp | 4–8 tuần | 1–2 tuần | 1–3 ngày |
 | Quản lý kho | 2–4 tuần | 3–5 ngày | 4–8 giờ |
@@ -122,7 +122,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 | --- | --- |
 | 1. Đọc và kiểm tài liệu nghiệp vụ | 1 |
 | 2. Sinh BusinessSpec và bài nghiệm thu | 2 |
-| 3. Khởi tạo OpenSilk và sinh module | 1 |
+| 3. Khởi tạo Open Backend và sinh module | 1 |
 | 4. Viết logic nghiệp vụ và giao diện | 3 |
 | 5. Kiểm thử, tự sửa lỗi | 2 |
 | 6. Khởi chạy và kiểm tra kết nối | 1 |
@@ -155,7 +155,7 @@ Không gồm: đào tạo nhân viên, nhập dữ liệu ban đầu, tích hợ
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>Mục tiêu D90 và D365. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng Open Backend](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: ba lệnh chạy được hôm nay, rồi câu lệnh cho agent -->
@@ -184,9 +184,9 @@ Từng bước, kèm lệnh chạy và triển khai: [hướng dẫn đầy đ�
 
 Chia việc rất gọn. Trước đây AI viết hết; giờ AI chỉ viết quy tắc của anh em:
 
-| | Vibe coding từ đầu | Clone Everything + OpenSilk |
+| | Vibe coding từ đầu | Clone Everything + Open Backend |
 | --- | --- | --- |
-| Cơ sở dữ liệu, đăng nhập, phân quyền | AI viết | dùng lại OpenSilk Core |
+| Cơ sở dữ liệu, đăng nhập, phân quyền | AI viết | dùng lại Open Backend Core |
 | Khách hàng, nhân viên, mặt hàng, chi nhánh | AI viết | dùng lại dữ liệu gốc |
 | Luồng duyệt, chứng từ, API, màn hình, đồng bộ | AI viết | dùng lại |
 | **Quy tắc nghiệp vụ của anh em** | AI viết | **AI viết: phần mã mới duy nhất** |
@@ -215,7 +215,7 @@ Chia việc rất gọn. Trước đây AI viết hết; giờ AI chỉ viết q
 | View Framework (danh sách, form, chi tiết) | đã có | [web-shell](https://github.com/hoanganh8389/open-silk/tree/main/packages/web-shell/src) |
 | Outbox / Inbox (đồng bộ giữa các app) | đã có | [sync-inbox.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/platform/src/core/sync-inbox.ts) |
 | Audit & Traceability | đã có | [audit.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/platform/src/core/audit.ts) |
-| Ghi nhận kế toán | ở repo riêng: sổ kép nằm ở [open-ketoan](https://github.com/hoanganh8389/open-ketoan); OpenSilk giữ hợp đồng ghi sổ | [documents.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/contracts/src/documents.ts) |
+| Ghi nhận kế toán | ở repo riêng: sổ kép nằm ở [open-ketoan](https://github.com/hoanganh8389/open-ketoan); Open Backend giữ hợp đồng ghi sổ | [documents.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/contracts/src/documents.ts) |
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill, mỗi skill kèm "dùng khi" và câu lệnh mẫu -->
 ## Skill đi cùng
@@ -227,12 +227,12 @@ Chia việc rất gọn. Trước đây AI viết hết; giờ AI chỉ viết q
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | nghiệp vụ đang nằm trong một file Excel | "Biến sales.xlsx thành app. Cho tôi xem tài liệu nghiệp vụ và câu hỏi còn mở trước." |
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp màn hình phần mềm đang thuê | "Dựng lại phần mềm trong ./screenshots thành app của tôi bằng skill screenshot-to-anything." |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | anh em đã có app viết cùng AI và cần bằng chứng là tin được | "Kiểm app này bằng vibe-to-production và cho tôi xem báo cáo gate." |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | muốn cài mọi skill OpenSilk vào agent một lần | `npx skills add hoanganh8389/opensilk-skills` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | muốn cài mọi skill Open Backend vào agent một lần | `npx skills add hoanganh8389/opensilk-skills` |
 
 Cài riêng skill này: `npx skills add hoanganh8389/clone-everything`, hoặc `install-skill` như trên.
 
 <!-- opensilk:ecosystem:start -->
-## Hệ sinh thái OpenSilk
+## Hệ sinh thái Open Backend
 
 | Repo | Vai trò | Giảm việc gì |
 | --- | --- | --- |
@@ -251,7 +251,7 @@ Cài riêng skill này: `npx skills add hoanganh8389/clone-everything`, hoặc `
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | Link artifact Claude → trang web nhớ dữ liệu, gửi được bạn bè | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng OpenSilk (thử nghiệm) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Skill ra quyết định: chọn đường đơn giản mà an toàn trước, cần mới dùng Open Backend (thử nghiệm) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Nền móng cho phần mềm liên thông kế toán, phần anh em không phải xây lại (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) | Less Rediscovery |
@@ -302,7 +302,7 @@ Lập kế hoạch trước, chờ tôi duyệt. Dùng lại OpenSilk cho mọi 
 nghiệp vụ. Xong = mọi bài nghiệm thu đều đạt.
 ```
 
-Agent biến tài liệu thành BusinessSpec, trình kế hoạch, chờ bạn đồng ý, chỉ viết quy tắc nghiệp vụ trên OpenSilk, biến từng `AT-n` thành test thật và chạy tới khi đạt hết.
+Agent biến tài liệu thành BusinessSpec, trình kế hoạch, chờ bạn đồng ý, chỉ viết quy tắc nghiệp vụ trên Open Backend, biến từng `AT-n` thành test thật và chạy tới khi đạt hết.
 
 **5. Mở ứng dụng.** Agent khởi chạy ứng dụng, viết `docker-compose.yml` (PostgreSQL + ứng dụng) và báo địa chỉ để mở. Lần sau, khi đã cài [Docker](https://www.docker.com/):
 
@@ -316,7 +316,7 @@ cd my-app && docker compose up -d     # rồi mở địa chỉ agent đã báo
 
 ## Demo: ba ứng dụng, kết nối từ thiết kế
 
-Ba tài liệu, ba ứng dụng độc lập, một nền OpenSilk: [examples/supply-chain/](examples/supply-chain/).
+Ba tài liệu, ba ứng dụng độc lập, một nền Open Backend: [examples/supply-chain/](examples/supply-chain/).
 
 ```text
    Tài liệu 1            Tài liệu 2            Tài liệu 3
@@ -341,9 +341,9 @@ node cli.ts connect examples/supply-chain/*.md
 
 ## BusinessSpec: chín contract
 
-`clone-everything spec` đọc tài liệu thành BusinessSpec ([schema](contracts/business-spec.schema.json)). Mỗi contract **tham chiếu năng lực OpenSilk đã có**, không định nghĩa lại những chuẩn mà Core đã có.
+`clone-everything spec` đọc tài liệu thành BusinessSpec ([schema](contracts/business-spec.schema.json)). Mỗi contract **tham chiếu năng lực Open Backend đã có**, không định nghĩa lại những chuẩn mà Core đã có.
 
-| BusinessSpec Contract | Trách nhiệm | OpenSilk |
+| BusinessSpec Contract | Trách nhiệm | Open Backend |
 | --- | --- | --- |
 | Entity Contract | đối tượng, kiểu dữ liệu, quan hệ | `module` |
 | Master Data Contract | identity, authority, reference | `master-data` |
@@ -355,7 +355,7 @@ node cli.ts connect examples/supply-chain/*.md
 | Acceptance Contract | tiêu chuẩn nghiệm thu ([schema](contracts/acceptance.schema.json)) | test của ứng dụng |
 | Traceability Contract | truy ngược về tài liệu gốc | mã `BR-n` / `AT-n` trong mã và test |
 
-Kèm báo cáo dựng agent điền cuối cùng: số phút từng bước, test đạt, phần dùng lại, phần OpenSilk còn thiếu ([schema](contracts/build-report.schema.json)).
+Kèm báo cáo dựng agent điền cuối cùng: số phút từng bước, test đạt, phần dùng lại, phần Open Backend còn thiếu ([schema](contracts/build-report.schema.json)).
 
 ## Clone được gì
 
@@ -368,13 +368,13 @@ Kèm báo cáo dựng agent điền cuối cùng: số phút từng bước, tes
 
 Cũng clone được một phần mềm đang dùng ([clone-app](skills/clone-everything/references/clone-app.md)) hoặc một repo mã nguồn có sẵn ([clone-repo](skills/clone-everything/references/clone-repo.md)): agent viết tài liệu nghiệp vụ từ đó trước. Chỉ clone quy trình và quy tắc, không chép mã, thương hiệu hay dữ liệu của sản phẩm khác.
 
-## Gắn với OpenSilk thế nào
+## Gắn với Open Backend thế nào
 
-Clone Everything không mang framework riêng. Nó giao việc dựng cho kit OpenSilk đã có sẵn phần lớn nền móng: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (mặc định), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit). Mỗi lần agent phải tự viết một năng lực nền, nó ghi vào báo cáo dựng: Clone Everything tạo ứng dụng → phát hiện thiếu sót của OpenSilk → hoàn thiện Core → ứng dụng sau nhanh hơn.
+Clone Everything không mang framework riêng. Nó giao việc dựng cho kit Open Backend đã có sẵn phần lớn nền móng: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) (mặc định), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit). Mỗi lần agent phải tự viết một năng lực nền, nó ghi vào báo cáo dựng: Clone Everything tạo ứng dụng → phát hiện thiếu sót của Open Backend → hoàn thiện Core → ứng dụng sau nhanh hơn.
 
 ## Giấy phép
 
-[MIT](LICENSE). Mã nguồn OpenSilk mà các kit ghim (open-silk, open-cake, open-ketoan) có giấy phép riêng (GPL-2.0-or-later).
+[MIT](LICENSE). Mã nguồn Open Backend mà các kit ghim (open-silk, open-cake, open-ketoan) có giấy phép riêng (GPL-2.0-or-later).
 
 <!-- opensilk:footer:start -->
 ---
@@ -388,15 +388,15 @@ Bỏ một SaaS. Làm chủ doanh nghiệp của bạn.
 - **Sở hữu khách hàng** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Sở hữu bán hàng** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Sở hữu số liệu** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Sở hữu công nghệ** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Sở hữu công nghệ** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Bắt đầu với 90% đã làm sẵn. Hướng tới giảm đến 90% token AI.
 
 Công cụ của chiến dịch: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/clone-everything/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+⭐ [Star Open Backend trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/clone-everything/issues) — Được xây dựng công khai bởi nhóm Open Backend.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->

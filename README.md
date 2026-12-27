@@ -6,7 +6,7 @@
 <!-- [2026-12-22 02:28 PM Johnny Chu - Chu Hoàng Anh] KSN — chủ 2026-12-22: "10 phút" / "90% đã xong" là tuyên bố, bỏ (target) / (mục tiêu) -->
 **One business document. One app. 10 minutes.**
 
-Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. The target is 10 minutes to a working business application with tests, built on OpenSilk instead of from a blank folder.
+Write down how your business works, on one page, in plain words. Hand it to Claude Code, Cursor, Codex or Gemini CLI. The target is 10 minutes to a working business application with tests, built on Open Backend instead of from a blank folder.
 
 You stay in control: the document is yours, the code is yours, the database runs on your server. The agent spends its time and your tokens on your business rules only, because login, permissions, master data, documents, workflow and sync already exist. And when the business changes, you change one page and ship again.
 
@@ -20,7 +20,7 @@ You stay in control: the document is yours, the code is yours, the database runs
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 **This repo: Stop Rebuilding.**
 
@@ -32,15 +32,15 @@ You stay in control: the document is yours, the code is yours, the database runs
 >
 > **Agent Less. Build More.** Why pay AI to solve the same problem twice?
 >
-> - **Less Rebuilding:** reuse the OpenSilk foundation.
+> - **Less Rebuilding:** reuse the Open Backend foundation.
 > - **Less Rewriting:** reuse capabilities from Open BA.
 > - **Less Rediscovery:** reuse business knowledge through Silk Threads.
 >
 > **This repo — Less Rebuilding:** one business document becomes an app on a ready foundation.
 >
-> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [OpenSilk](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
+> [Try AgentLess Skill](https://github.com/hoanganh8389/agentless-skill#quick-start) · [Open Backend](https://github.com/hoanganh8389/open-silk) · [Open BA](https://bizcity.vn/open-library/) · [See the benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks/blob/main/BENCHMARKS.md)
 >
-> **OpenSilk — The open-source Neuralese framework for accumulating real-world business expertise for AI-built, accounting-connected software.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
+> **Open Backend — An open-source, self-hostable, experience-driven backend for developers and AI agents.** Open Neuralese, our open semantic standard for helping AI agents find and reuse business knowledge and capabilities, is a draft today. Correct books. Your own data.
 <!-- opensilk:value:end -->
 
 <!-- [2026-12-08 12:15 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain, how Dual Trust helps, the two-axis table (owner 2026-12-08: no internal caveats in the README) -->
@@ -62,9 +62,9 @@ Writing an app that runs has become easy. **Writing one reliable enough to run a
 
 ### Why Dual Trust
 
-AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. That is why every app Clone Everything builds stands on two kinds of trust: a **technical standard** that comes from OpenSilk Core, and a **business standard** that comes from Business Specs (your document, turned into a BusinessSpec) and Open-Kế Toán (the double-entry ledger).
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. That is why every app Clone Everything builds stands on two kinds of trust: a **technical standard** that comes from Open Backend Core, and a **business standard** that comes from Business Specs (your document, turned into a BusinessSpec) and Open-Kế Toán (the double-entry ledger).
 
-| Technical Trust (OpenSilk Core) | Business Trust (Business Specs + Open-Kế Toán) |
+| Technical Trust (Open Backend Core) | Business Trust (Business Specs + Open-Kế Toán) |
 | --- | --- |
 | Security | Business standards |
 | Data integrity | Correct stock figures |
@@ -74,25 +74,25 @@ AI can build a sales app very fast. But an app that runs is not necessarily corr
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-Every app Clone Everything builds starts on both columns: the technical side comes with the OpenSilk core, the business side comes from your document and, wherever money moves, from the Open-Kế Toán ledger. You write the rules; the foundation that keeps them honest is already there. Check by check: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
+Every app Clone Everything builds starts on both columns: the technical side comes with the Open Backend core, the business side comes from your document and, wherever money moves, from the Open-Kế Toán ledger. You write the rules; the foundation that keeps them honest is already there. Check by check: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 ### Vibe coding business applications: every pain, and what Clone Everything does
 
 | Pain when vibe coding | Value | What Clone Everything does |
 | --- | --- | --- |
-| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The AI doesn't design it from scratch: records map to OpenSilk entities and shared master data (BusinessSpec Entity / Master Data contracts). |
-| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Sign-in, roles and data scope come from OpenSilk `authz`; "their own" / "their branch" in your document sets the scope. |
+| You don't know whether the AI designed the database correctly | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The AI doesn't design it from scratch: records map to Open Backend entities and shared master data (BusinessSpec Entity / Master Data contracts). |
+| You don't know whether the system has security holes | [Standard](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Sign-in, roles and data scope come from Open Backend `authz`; "their own" / "their branch" in your document sets the scope. |
 | The demo works, then production throws errors | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | `check` flags gaps in the document before any code; "done" means every `AT-n` acceptance test from your document passes. |
 | You don't know whether the numbers are really correct | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Each rule has an example with real numbers, turned into a test. Money goes to a real double-entry ledger through the accounting kit. |
 | You don't know where an error is or how to recover | [Trust](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Every `BR-n` / `AT-n` id is traced into code and tests; the build report records what ran, what passed and what was missing. |
 | You build another app, but the data doesn't flow between them | [Continuity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | `connect` checks that several documents fit together: events, outbox / inbox, shared identities ([supply-chain demo](#demo-three-apps-connected-by-design)). |
-| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Customers, items, employees, branches are shared OpenSilk master data, one identity across apps. |
-| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Screens use OpenSilk's shared list, form, detail, import / export building blocks instead of a new UI per app. |
-| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Apps run on the OpenSilk core and PostgreSQL rather than an ad-hoc stack; large-scale performance is still being measured. |
+| Every app has its own master data, so you enter everything twice | [Continuity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Customers, items, employees, branches are shared Open Backend master data, one identity across apps. |
+| The UI looks good, but staff struggle to use it | [Usability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Screens use Open Backend's shared list, form, detail, import / export building blocks instead of a new UI per app. |
+| The more data you have, the slower the software gets | [Scalability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Apps run on the Open Backend core and PostgreSQL rather than an ad-hoc stack; large-scale performance is still being measured. |
 | A new feature breaks an old one | [Evolvability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Change the document, not the code: add a `BR-n` and its `AT-n`, and all earlier acceptance tests must still pass. |
 | A new AI agent or developer joins and can't understand the system | [Evolvability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The business document and BusinessSpec stay the source of truth, readable by people and any coding agent. |
 | The AI keeps rewriting code, burning tokens and time | [Simplicity](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | The AI writes only your business rules; everything else is reused. Plan first, build after your approval. |
-| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Each build report lists what OpenSilk was missing, so the core improves and the next app starts further ahead. |
+| Thousands of people rebuild the same features again and again | [Reusability](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Each build report lists what Open Backend was missing, so the core improves and the next app starts further ahead. |
 | You replace SaaS, only to depend on a vibe-coding platform | [Sovereignty](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#values) | Any coding agent; `docker compose up -d` on your own server. Your code, your database, your server. |
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: whole time table from POSITIONING, target label once, measured numbers with date and source -->
@@ -100,7 +100,7 @@ Every app Clone Everything builds starts on both columns: the technical side com
 
 Time to the first working version of the main workflow (real persistence, acceptance tests passing). Clone Everything is the last row:
 
-| Software | From scratch (estimate) | OpenSilk, no skill (target) | OpenSilk + skill (target) |
+| Software | From scratch (estimate) | Open Backend, no skill (target) | Open Backend + skill (target) |
 | --- | --- | --- | --- |
 | Business accounting | 4–8 weeks | 1–2 weeks | 1–3 days |
 | Inventory management | 2–4 weeks | 3–5 days | 4–8 hours |
@@ -122,7 +122,7 @@ Where the 10 minutes go, when the environment is ready, `check` says READY and t
 | --- | --- |
 | 1. Read and check the business document | 1 |
 | 2. Generate BusinessSpec and acceptance tests | 2 |
-| 3. Init OpenSilk and generate the module | 1 |
+| 3. Init Open Backend and generate the module | 1 |
 | 4. Write business logic and screens | 3 |
 | 5. Test and self-fix | 2 |
 | 6. Start and check connections | 1 |
@@ -155,7 +155,7 @@ Where the 10 minutes go, when the environment is ready, `check` says READY and t
 | AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
 | AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
 
-<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [Open Backend Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: three commands that run today, then the prompt -->
@@ -184,9 +184,9 @@ Step by step, with the run and deploy commands: [full walkthrough](#demo-from-a-
 
 The split is simple. The AI used to write everything; now it writes only your rules:
 
-| | Vibe coding from scratch | Clone Everything + OpenSilk |
+| | Vibe coding from scratch | Clone Everything + Open Backend |
 | --- | --- | --- |
-| Database, auth, permissions | AI writes it | reused from OpenSilk Core |
+| Database, auth, permissions | AI writes it | reused from Open Backend Core |
 | Customers, employees, items, branches | AI writes it | reused master data |
 | Approval flow, documents, API, screens, sync | AI writes it | reused |
 | **Your business rules** | AI writes it | **AI writes it: the only new code** |
@@ -215,7 +215,7 @@ The split is simple. The AI used to write everything; now it writes only your ru
 | View Framework (list, form, detail) | shipped | [web-shell](https://github.com/hoanganh8389/open-silk/tree/main/packages/web-shell/src) |
 | Outbox / Inbox (sync between apps) | shipped | [sync-inbox.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/platform/src/core/sync-inbox.ts) |
 | Audit & Traceability | shipped | [audit.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/platform/src/core/audit.ts) |
-| Accounting entries | in its own repo: the double-entry ledger is [open-ketoan](https://github.com/hoanganh8389/open-ketoan); OpenSilk holds the posting contract | [documents.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/contracts/src/documents.ts) |
+| Accounting entries | in its own repo: the double-entry ledger is [open-ketoan](https://github.com/hoanganh8389/open-ketoan); Open Backend holds the posting contract | [documents.ts](https://github.com/hoanganh8389/open-silk/blob/main/packages/contracts/src/documents.ts) |
 
 <!-- [2026-12-08 12:01 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills, each with "use it when" and a sample prompt -->
 ## Skills that work with it
@@ -227,12 +227,12 @@ The split is simple. The AI used to write everything; now it writes only your ru
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | the business lives in a spreadsheet (Excel to app) | "Turn sales.xlsx into an app. Show me the business document and the open questions first." |
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is the screens of software you rent | "Rebuild the software in ./screenshots as my own app with the screenshot-to-anything skill." |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | you already built an app with AI and want evidence it can be relied on | "Audit this app with vibe-to-production and show me the gate report." |
-| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in your agent at once | `npx skills add hoanganh8389/opensilk-skills` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every Open Backend skill in your agent at once | `npx skills add hoanganh8389/opensilk-skills` |
 
 Install this skill on its own with `npx skills add hoanganh8389/clone-everything`, or with `install-skill` as above.
 
 <!-- opensilk:ecosystem:start -->
-## OpenSilk ecosystem
+## Open Backend ecosystem
 
 | Repo | Role | Reduces |
 | --- | --- | --- |
@@ -251,7 +251,7 @@ Install this skill on its own with `npx skills add hoanganh8389/clone-everything
 | [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app | Less Rebuilding |
 | [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares | Less Rewriting |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production | Less Rebuilding |
-| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, OpenSilk only when needed (experimental) | — |
+| [agentless-skill](https://github.com/hoanganh8389/agentless-skill) | Decision skill: the simplest safe route first, Open Backend only when needed (experimental) | — |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Foundation for accounting-connected business software, the part you do not rebuild (`@bizcity/*`) | Less Rebuilding |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) | Less Rediscovery |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) | Less Rediscovery |
@@ -309,7 +309,7 @@ Plan first and wait for my approval. Reuse OpenSilk for everything except
 the business rules. Done = every acceptance test passes.
 ```
 
-The agent turns your document into a BusinessSpec, shows you the plan, waits for your OK, builds only the business rules on OpenSilk, turns every `AT-n` into a real test and runs them until all pass.
+The agent turns your document into a BusinessSpec, shows you the plan, waits for your OK, builds only the business rules on Open Backend, turns every `AT-n` into a real test and runs them until all pass.
 
 **5. Open it.** The agent starts the app, writes a `docker-compose.yml` (PostgreSQL + the app) and tells you the address to open. Next time, with [Docker](https://www.docker.com/) installed:
 
@@ -323,7 +323,7 @@ cd my-app && docker compose up -d     # then open the address the agent gave you
 
 ## Demo: three apps, connected by design
 
-Three documents, three independent apps, one OpenSilk foundation. Documents: [examples/supply-chain/](examples/supply-chain/).
+Three documents, three independent apps, one Open Backend foundation. Documents: [examples/supply-chain/](examples/supply-chain/).
 
 ```text
    purchasing.md        inventory.md         accounting.md
@@ -358,9 +358,9 @@ Accounting intake + Inventory + Purchasing: CONNECTED
 
 ## The BusinessSpec: nine contracts
 
-`clone-everything spec` reads the document into a BusinessSpec ([schema](contracts/business-spec.schema.json)). Each contract **points to the OpenSilk capability that already implements it**. The app never redefines a standard the Core already has.
+`clone-everything spec` reads the document into a BusinessSpec ([schema](contracts/business-spec.schema.json)). Each contract **points to the Open Backend capability that already implements it**. The app never redefines a standard the Core already has.
 
-| BusinessSpec contract | Responsibility | Implemented by OpenSilk |
+| BusinessSpec contract | Responsibility | Implemented by Open Backend |
 | --- | --- | --- |
 | Entity Contract | objects, field types, relations | `module` |
 | Master Data Contract | identity, authority, reference | `master-data` (partner, item, employee, branch, warehouse…) |
@@ -372,7 +372,7 @@ Accounting intake + Inventory + Purchasing: CONNECTED
 | Acceptance Contract | acceptance criteria ([schema](contracts/acceptance.schema.json)) | the app's tests |
 | Traceability Contract | every item traced back to a line of the document | `BR-n` / `AT-n` ids in code and tests |
 
-Plus the build report the agent fills in at the end: minutes per step, tests passed, what was reused, what OpenSilk was missing ([schema](contracts/build-report.schema.json)).
+Plus the build report the agent fills in at the end: minutes per step, tests passed, what was reused, what Open Backend was missing ([schema](contracts/build-report.schema.json)).
 
 ## The business document
 
@@ -439,9 +439,9 @@ clone-everything/
 └── cli.ts                        CLI
 ```
 
-## How it plugs into OpenSilk
+## How it plugs into Open Backend
 
-Clone Everything does not ship its own framework. It reads your document and hands the build to the OpenSilk kit that already holds most of the foundation:
+Clone Everything does not ship its own framework. It reads your document and hands the build to the Open Backend kit that already holds most of the foundation:
 
 | Your document talks about | Kit |
 | --- | --- |
@@ -450,11 +450,11 @@ Clone Everything does not ship its own framework. It reads your document and han
 | invoices, payments, ledger | [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) |
 | purchasing, stock, warehouses, production | [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) |
 
-Every time the agent has to build a foundation piece itself, it writes it in the build report. That is how OpenSilk Core improves: Clone Everything builds an app, finds a gap in OpenSilk, the Core gets better, and the next app is faster. See [benchmarks/](benchmarks/README.md).
+Every time the agent has to build a foundation piece itself, it writes it in the build report. That is how Open Backend Core improves: Clone Everything builds an app, finds a gap in Open Backend, the Core gets better, and the next app is faster. See [benchmarks/](benchmarks/README.md).
 
 ## License
 
-[MIT](LICENSE). The OpenSilk sources the kits pin (open-silk, open-cake, open-ketoan) have their own licenses (GPL-2.0-or-later); an app that bundles them must comply.
+[MIT](LICENSE). The Open Backend sources the kits pin (open-silk, open-cake, open-ketoan) have their own licenses (GPL-2.0-or-later); an app that bundles them must comply.
 
 <!-- opensilk:footer:start -->
 ---
@@ -468,15 +468,15 @@ Kill one SaaS. Own your business.
 - **Own your customers** — [Open Cake](https://github.com/hoanganh8389/open-cake).
 - **Own your sales** — [Open-Kiot](https://github.com/hoanganh8389/open-kiot) & [Open POS](https://github.com/hoanganh8389/open-pos).
 - **Own your numbers** — [Open-Kế toán](https://github.com/hoanganh8389/open-ketoan).
-- **Own your technology** — [OpenSilk](https://github.com/hoanganh8389/open-silk).
+- **Own your technology** — [Open Backend](https://github.com/hoanganh8389/open-silk).
 
 Start with 90% done. Aim for up to 90% fewer AI tokens.
 
 Tools of the campaign: [Clone Everything](https://github.com/hoanganh8389/clone-everything) · [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) · [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) · [HTML to Anything](https://github.com/hoanganh8389/html-to-anything) · [AgentLess](https://github.com/hoanganh8389/agentless-skill).
 
-**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+**[Powered by Open Backend](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/clone-everything/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star Open Backend on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/clone-everything/issues) — Built in the open by the Open Backend maintainers.
 <!-- opensilk:footer:end -->
 
 <!-- opensilk:contact:start -->
